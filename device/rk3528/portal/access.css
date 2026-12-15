@@ -1,0 +1,101 @@
+#connections {
+  grid-template-columns: minmax(0, 1fr);
+}
+#workspace {
+  margin-bottom: 16px;
+  border: 1px solid #bbbaf5;
+  background: #f7f7ff;
+  color: #25253f;
+}
+#workspace[hidden] {
+  display: none;
+}
+#workspace-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+}
+.workspace-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+}
+.workspace-address > div {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.workspace-address a {
+  display: block;
+  margin: 4px 0 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  text-underline-offset: 3px;
+  color: #403ab0;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.workspace-address canvas {
+  margin-inline: auto;
+  width: 106px !important;
+  flex: none;
+  max-width: 100%;
+  height: auto !important;
+}
+.workspace-address,
+#device,
+#identity,
+#ap,
+#renameStatus {
+  overflow-wrap: anywhere;
+}
+#renameStatus {
+  padding: 12px;
+  background: #f2f0ff;
+  color: #312990;
+  border-radius: 10px;
+}
+.copy-source {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+}
+#workspace-help {
+  margin: 6px 0 15px;
+  color: #4e4d6f;
+  overflow-wrap: anywhere;
+}
+#workspace-guide {
+  margin-top: 12px;
+}
+.workspace-address button {
+  font-weight: 600;
+  padding: 0 12px;
+  min-height: 36px;
+  background: #efedff;
+  border-radius: 9px;
+  color: #5044be;
+}
+.workspace-address button:active {
+  background: #e4e0ff;
+}
+@media (max-width: 460px) {
+  #workspace {
+    padding: 18px 14px;
+  }
+  .workspace-address {
+    padding: 12px 6px 12px 12px;
+    gap: 3px;
+  }
+  .workspace-address canvas {
+    width: clamp(88px, 26vw, 106px) !important;
+  }
+  .workspace-address a {
+    font-size: clamp(12px, 3.5vw, 14px);
+  }
+}

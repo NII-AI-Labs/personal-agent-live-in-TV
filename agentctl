@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Local systemd controls. Never execute the contents of runtime.env.
+set -euo pipefail
+unit=rk-personal-agent.service
+case ${1:-status} in
+  status)
+    if ! systemctl is-active --quiet "$unit"; then
+      echo '工作台未运行。请检查是否已安装，并用 systemctl status rk-personal-agent 查看状态。' >&2
+      exit 1
+    fi
+    release=/opt/rk-personal-agent/current
+    cfg=/etc/rk-personal-agent/runtime.env
+    version=unknown
+    if [[ -r $release/VERSION ]]; then version=$(head -n 1 "$release/VERSION"); fi
+    echo "Personal Agent 社区版  $version"
+    host=127.0.0.1
+    port=8787
+    if [[ -r $cfg ]]; then
+      host=$(sed -n 's/^HOST=//p' "$cfg" | tail -1)
+      port=$(sed -n 's/^PORT=//p' "$cfg" | tail -1)
+      host=${host:-127.0.0.1}
+      port=${port:-8787}
+    fi
+    [[ $port =~ ^[0-9]{1,5}$ && $host =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+      echo '自定义地址请在设备配置中查看。'; exit 0;
+    }
+    if [[ $host == 0.0.0.0 ]]; then
+      ip -4 -o addr show up scope global | awk -v port="$port" '$2=="wlan0" || $2=="end0" || $2~/^(eth|enp|wlp)/ {
+        split($4,ip,"/"); printf "%s  http://%s:%s/\n",$2,ip[1],port
+      }'
+    else
+      echo "http://$host:$port/"
+    fi
+    ;;
+  start|stop|restart) systemctl "$1" "$unit" ;;
+  *) echo '用法  bash agentctl [status|start|stop|restart]' >&2; exit 2 ;;
+esac

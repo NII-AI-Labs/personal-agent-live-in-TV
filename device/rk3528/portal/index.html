@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5fc">
+  <title>Personal Agent · 盒子设置</title>
+
+  <link rel="stylesheet" href="/box.css">
+  <link rel="stylesheet" href="/access.css">
+  <script src="/box.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><strong>Personal Agent</strong><span>盒子设置</span></div>
+  <button id="lock" class="link" hidden>锁定管理页</button>
+</header>
+<main>
+  <section id="welcome">
+    <h1>连接你的盒子</h1>
+    <p id="device">正在识别设备…</p>
+    <form id="unlock">
+      <label for="key">设备管理码</label>
+      <div class="field"><input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="查看随盒管理卡" required><button data-show="key" type="button">显示</button></div>
+      <button class="primary" type="submit">进入设置</button>
+    </form>
+    <p class="small">在盒子本地验证，无需在线激活</p>
+  </section>
+  <div id="home" hidden>
+    <div class="overview">
+      <div><div id="identity"></div><h1 id="summary">正在读取设备状态…</h1></div>
+      <button class="link" id="refresh">刷新状态</button>
+    </div>
+    <section id="workspace" hidden aria-labelledby="workspace-title">
+      <h2 id="workspace-title">助理工作台地址</h2>
+      <p id="workspace-help"></p>
+      <div id="workspace-links"></div>
+      <p class="small" id="workspace-guide">已连接对应网络的设备可直接扫码。请用工作台访问码解锁，配网管理码仅用于此页。</p>
+    </section>
+    <div class="columns" id="connections">
+      <section>
+        <div class="row">
+          <h2><svg viewBox="0 0 24 24"><path d="M2 8Q12 0 22 8M5.5 12Q12 6.5 18.5 12M9 16Q12 13.4 15 16M12 20h.01"/></svg>网络连接</h2>
+          <span class="pill" id="netbadge">检测中</span>
+        </div>
+        <dl><dt>有线网络</dt><dd id="wired"></dd><dt>Wi-Fi</dt><dd id="wifi"></dd><dt>管理热点</dt><dd id="ap"></dd></dl>
+        <details id="hotspot">
+          <summary>修改管理热点名称</summary>
+          <form id="rename">
+            <label for="hotspotName">新热点名称</label>
+            <input id="hotspotName" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hotspotHelp">
+            <p class="small" id="hotspotHelp">最长 32 个 UTF-8 字节（约 10 个汉字）。改名后需用原密码重新连接新热点，家庭 Wi-Fi 和盒子地址不变。</p>
+            <button class="primary" type="submit">修改热点名称</button>
+          </form>
+          <p id="renameStatus" role="status" hidden></p>
+        </details>
+        <details id="setup">
+          <summary>设置 Wi-Fi</summary>
+          <form id="join">
+            <div class="row"><label for="nearby">附近的网络</label><button type="button" class="link" id="scan">重新扫描</button></div>
+            <select id="nearby" required><option value="">正在扫描…</option><option value="manual">手动输入网络名称</option></select>
+            <div id="manual" hidden>
+              <label for="ssid">网络名称</label><input id="ssid" maxlength="32" placeholder="包含隐藏网络" autocomplete="off" autocapitalize="off">
+              <label for="security">安全类型</label>
+              <select id="security"><option value="psk">WPA / WPA2 个人</option><option value="sae">WPA3 个人</option><option value="open">开放网络</option></select>
+            </div>
+            <div id="passfield" hidden>
+              <label for="wifiPass">Wi-Fi 密码</label>
+              <div class="field"><input id="wifiPass" autocomplete="off" type="password" maxlength="63" placeholder="输入路由器的密码"><button type="button" data-show="wifiPass">显示</button></div>
+            </div>
+            <label class="compat" id="band" hidden><input type="checkbox" id="compat">兼容模式（仅连接 2.4 GHz）</label>
+            <button id="connect" class="primary" type="submit" hidden>连接并保存</button>
+            <p class="small">连接成功后会自动记住这个网络。换网时若页面断开，连接盒子管理热点并打开 192.168.4.1 即可继续。</p>
+          </form>
+        </details>
+        <p id="progress" role="status" hidden></p>
+        <details id="known" hidden><summary>已记住的网络</summary><div id="saved"></div></details>
+      </section>
+    </div>
+    <footer>盒子通电后，可随时连接管理热点，打开 <b>https://192.168.4.1/</b> 查看最新地址。手机提示无法上网时请选择保持连接。<br>设备主机名 <b id="host"></b></footer>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+</main>
+</body>
+</html>

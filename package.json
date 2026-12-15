@@ -1,0 +1,17 @@
+{
+  "name": "personal-agent-tv-tools",
+  "version": "0.3.0-rc.7",
+  "private": true,
+  "license": "MIT",
+  "description": "Personal Agent 社区版设备工具与只读 MCP 示例",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "test": "node --test sdk/test/*.test.mjs device/rk3528/portal/tests/portal.test.mjs tests/verify.test.mjs",
+    "portal:build": "esbuild device/rk3528/portal/box.js --bundle --platform=browser --format=iife --target=es2021 --minify --outfile=dist/portal/box.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "qrcode": "1.5.4"
+  }
+}

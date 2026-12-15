@@ -5,11 +5,11 @@
 <p align="center"><img src="docs/logo.svg" width="38" height="38" alt="神灯图标" align="middle">　<strong>一台闲置电视盒子，就能让你的 AI 助理全天候待命。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/JJFatherL/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8">下载首个社区版</a> ·
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8">下载首个社区版</a> ·
   <a href="INSTALL.md">安装指南</a> ·
   <a href="#界面预览">界面预览</a> ·
   <a href="sdk/README.md">接入自己的工具</a> ·
-  <a href="https://github.com/JJFatherL/personal-agent-live-in-TV/issues">反馈问题</a>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues">反馈问题</a>
 </p>
 
 ## 小盒子能做什么
@@ -27,7 +27,7 @@
 
 这是已验证的配置。浏览器、文档转换和并发任务会增加资源占用，暂未验证最低内存。设备需要能运行兼容的 ARM64 Linux，原厂 Android 系统不能直接安装。
 
-> **社区版适用范围**　工作台和助理引擎是闭源应用，个人非商业使用免费。设备工具、配网页适配、安装与验签脚本、MCP SDK 和示例采用 MIT 许可。首次安装请下载 [RK3528 完整包及签名](https://github.com/JJFatherL/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)，GitHub 自动生成的源码压缩包仅包含公开工具。
+> **社区版适用范围**　工作台和助理引擎是闭源应用，个人非商业使用免费。设备工具、配网页适配、安装与验签脚本、MCP SDK 和示例采用 MIT 许可。首次安装请下载 [RK3528 完整包及签名](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)，GitHub 自动生成的源码压缩包仅包含公开工具。
 
 ## 界面预览
 
@@ -49,11 +49,11 @@
 ## 从这里开始
 
 - **想试试工具开发**　运行下面的示例，在本机启动一个只读的温度换算工具。无需下载模型或安装应用。[SDK 文档](sdk/README.md)包含工具接入、模型服务和参数示例。
-- **想在盒子上安装**　先查看[系统要求和联网方式](INSTALL.md)。从[发布页](https://github.com/JJFatherL/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)下载带签名的安装包。
+- **想在盒子上安装**　先查看[系统要求和联网方式](INSTALL.md)。从[发布页](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)下载带签名的安装包。
 - **已有工作台**　使用 `bash agentctl status` 查看本机服务与工作台入口。管理员可以运行 `sudo bash agentctl restart` 重启工作台，请先等进行中的任务结束。
 
 ```sh
-git clone https://github.com/JJFatherL/personal-agent-live-in-TV.git
+git clone https://github.com/NII-AI-Labs/personal-agent-live-in-TV.git
 cd personal-agent-live-in-TV/sdk
 node --test
 node examples/server.mjs
@@ -92,4 +92,4 @@ python3 -m unittest discover -s device/rk3528/portal/tests
 
 - 本仓库的工具源代码、SDK、示例和开发文档按 [MIT](LICENSE) 许可提供，允许商业使用。第三方依赖遵循各自的许可证。
 - 社区应用适用[个人使用许可](PERSONAL-LICENSE.txt)。本仓库不包含应用核心源码。界面截图仅供产品展示，产品名称、商标、图标、横幅和截图不在工具源码的 MIT 许可范围内。
-- 商业合作可通过 [Issues](https://github.com/JJFatherL/personal-agent-live-in-TV/issues) 提出联系请求。请勿公开个人联系方式或敏感商务信息。
+- 商业合作可通过 [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) 提出联系请求。请勿公开个人联系方式或敏感商务信息。

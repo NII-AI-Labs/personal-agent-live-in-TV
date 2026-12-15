@@ -15,7 +15,7 @@ sudo apt-get install -y git openssl bubblewrap util-linux curl fonts-noto-cjk ch
 
 ## 验证和安装
 
-请从[首个社区预发布版](https://github.com/JJFatherL/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)获取同一版本的三个文件。页面底部的 Source code 只有公开工具，无法单独启动工作台。
+请从[首个社区预发布版](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)获取同一版本的三个文件。页面底部的 Source code 只有公开工具，无法单独启动工作台。
 
 - `personal-agent-rk3528-full.tgz`
 - `personal-agent-rk3528-full.tgz.sha256`
@@ -24,12 +24,12 @@ sudo apt-get install -y git openssl bubblewrap util-linux curl fonts-noto-cjk ch
 也可以在盒子上新建一个空目录，进入该目录后按下面的命令下载并验证。需要 OpenSSL 3。请从可信渠道获取工具和公钥，并确认版本符合预期。若已手动下载三个文件，在下载目录中从 git clone 一行开始执行。
 
 ```sh
-base=https://github.com/JJFatherL/personal-agent-live-in-TV/releases/download/v0.3.0-rc.8
+base=https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.8
 for suffix in '' .sha256 .sig; do
   file="personal-agent-rk3528-full.tgz${suffix}"
   curl --fail --location --retry 3 --output "$file" "$base/$file" || break
 done
-git clone --depth 1 --branch v0.3.0-rc.8 https://github.com/JJFatherL/personal-agent-live-in-TV.git
+git clone --depth 1 --branch v0.3.0-rc.8 https://github.com/NII-AI-Labs/personal-agent-live-in-TV.git
 cd personal-agent-live-in-TV
 bash verify-install.sh ../personal-agent-rk3528-full.tgz
 ```

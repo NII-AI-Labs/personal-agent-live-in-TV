@@ -1,4 +1,4 @@
-# 在 RK3528 上安装社区版
+# 在 RK3528 上安装阿拉丁神灯社区版
 
 ## 准备设备
 
@@ -8,22 +8,29 @@ Debian / Armbian 的常用系统依赖可按下列方式安装。浏览器使用
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y openssl bubblewrap util-linux curl fonts-noto-cjk chromium libreoffice-impress
+sudo apt-get install -y git openssl bubblewrap util-linux curl fonts-noto-cjk chromium libreoffice-impress
 ```
 
 首次安装选完整包，包含 ARM64 Node.js、Python 及锁定的 Python 依赖。精简包适用于已有执行环境的设备，需要另外提供兼容的 Node.js 22.16 或更高版本。安装器不更新系统固件。
 
 ## 验证和安装
 
-先从项目官方发布页获取同一版本的三个文件。未发布安装包时，克隆工具仓库只能使用工具与 SDK。
+请从[首个社区预发布版](https://github.com/JJFatherL/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)获取同一版本的三个文件。页面底部的 Source code 只有公开工具，无法单独启动工作台。
 
 - `personal-agent-rk3528-full.tgz`
 - `personal-agent-rk3528-full.tgz.sha256`
 - `personal-agent-rk3528-full.tgz.sig`
 
-使用从可信渠道取得的本仓库及其发布公钥。在工具仓库目录内执行，示例假定三个文件已放在上级目录。验证需要 OpenSSL 3。验签只确认文件来源和完整性，请另行核对期望的发布版本。
+也可以在盒子上新建一个空目录，进入该目录后按下面的命令下载并验证。需要 OpenSSL 3。请从可信渠道获取工具和公钥，并确认版本符合预期。若已手动下载三个文件，在下载目录中从 git clone 一行开始执行。
 
 ```sh
+base=https://github.com/JJFatherL/personal-agent-live-in-TV/releases/download/v0.3.0-rc.8
+for suffix in '' .sha256 .sig; do
+  file="personal-agent-rk3528-full.tgz${suffix}"
+  curl --fail --location --retry 3 --output "$file" "$base/$file" || break
+done
+git clone --depth 1 --branch v0.3.0-rc.8 https://github.com/JJFatherL/personal-agent-live-in-TV.git
+cd personal-agent-live-in-TV
 bash verify-install.sh ../personal-agent-rk3528-full.tgz
 ```
 
@@ -59,7 +66,7 @@ ssh -L 18787:127.0.0.1:8787 用户名@盒子的局域网地址
 
 在「设置 → 模型服务」填写兼容的 API 地址、模型名及密钥，点击「保存并测试模型」。图像生成和语音识别可单独配置。语音合成使用 edge-tts，启用后会把待朗读文本发送给微软服务。
 
-模型、频道、外部工具及远程访问可能向你选择的服务传输相应内容并产生费用。请先检查数据范围。工作台不依赖赛博女娲账号或在线激活。可选的 cpolar 远程访问默认关闭，开启时需自备账号、令牌和独立密码，客户端按需下载，远程流量经过第三方服务。
+模型、频道、外部工具及远程访问可能向你选择的服务传输相应内容并产生费用。请先检查数据范围。工作台无需平台账号或在线激活。可选的 cpolar 远程访问默认关闭，开启时需自备账号、令牌和独立密码，客户端按需下载，远程流量经过第三方服务。
 
 ## 诊断和停用
 

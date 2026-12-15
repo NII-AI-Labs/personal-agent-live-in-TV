@@ -12,7 +12,7 @@ case ${1:-status} in
     cfg=/etc/rk-personal-agent/runtime.env
     version=unknown
     if [[ -r $release/VERSION ]]; then version=$(head -n 1 "$release/VERSION"); fi
-    echo "Personal Agent 社区版  $version"
+    echo "阿拉丁神灯 社区版  $version"
     host=127.0.0.1
     port=8787
     if [[ -r $cfg ]]; then

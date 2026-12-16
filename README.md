@@ -9,12 +9,13 @@
 
 <p align="center">
   助理本地运行，个人数据本地保存。<br>
-  <strong>¥230 硬件预算 ≈ Mac mini 的 <a href="#本地部署的硬件预算">1/30</a></strong>
+  <strong>¥230 自装硬件预算 ≈ Mac mini 的 <a href="#本地部署的硬件预算">1/30</a></strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download.svg" width="140" alt="下载社区版"></a>&nbsp;
-  <a href="INSTALL.md"><img src="docs/guide.svg" width="132" alt="安装指南"></a><br>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
+  <a href="INSTALL.md"><img src="docs/guide.svg" width="84" alt="安装指南"></a>
+  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="在闲鱼购买已安装阿拉丁神灯的整机"><img src="docs/xianyu.svg" width="98" alt="闲鱼购买成品"></a><br>
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">国内下载安装器</a>
 </p>
 

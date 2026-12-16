@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="36" viewBox="0 0 98 36" role="img" aria-label="Buy on Xianyu">
+  <path fill="#087e79" d="M5 3H93v2h3v3h2v23h-2v3h-3v2H5v-2H2v-3H0V8h2v-3h3Z"/>
+  <path fill="#6be7d0" d="M5 0H93v2h3v3h2v23h-2v3h-3v2H5v-2H2v-3H0V5h2v-3h3Z"/>
+  <path fill="#aaffeb" d="M5 0h88v2H5z"/>
+  <text x="49" y="21" text-anchor="middle" fill="#0b2b48" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-weight="700" font-size="12">Buy on Xianyu</text>
+</svg>

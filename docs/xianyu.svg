@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="36" viewBox="0 0 98 36" role="img" aria-label="闲鱼买成品">
+  <path fill="#087e79" d="M5 3H93v2h3v3h2v23h-2v3h-3v2H5v-2H2v-3H0V8h2v-3h3Z"/>
+  <path fill="#6be7d0" d="M5 0H93v2h3v3h2v23h-2v3h-3v2H5v-2H2v-3H0V5h2v-3h3Z"/>
+  <path fill="#aaffeb" d="M5 0h88v2H5z"/>
+  <g transform="translate(7 9) scale(.75)" fill="#0b2b48">
+    <path fill-rule="evenodd" d="M7 0h6v2h2v4h4v14H1V6h4V2h2zM7 2v4h6V2zM4 9v8h12V9h-2v3h-2V9H8v3H6V9z"/>
+  </g>
+  <text x="58" y="21" text-anchor="middle" fill="#0b2b48" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-weight="700" font-size="13">闲鱼买成品</text>
+</svg>

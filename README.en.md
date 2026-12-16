@@ -9,12 +9,13 @@
 
 <p align="center">
   Your agent runs locally. Your personal data is stored on the box.<br>
-  <strong>A CNY 230 hardware budget is about <a href="#hardware-budget">1/30</a> the price of a Mac mini.</strong>
+  <strong>A CNY 230 DIY hardware budget is about <a href="#hardware-budget">1/30</a> the price of a Mac mini.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download-en.svg" width="140" alt="Download the Community Edition"></a>&nbsp;
-  <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="132" alt="Install guide"></a><br>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
+  <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="84" alt="Install guide"></a>
+  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="Buy a TV box with Aladdin preinstalled"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">China mirror</a>
 </p>
 

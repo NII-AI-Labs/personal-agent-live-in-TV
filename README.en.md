@@ -3,18 +3,18 @@
   <strong>Aladdin</strong> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.md">简体中文</a>
 </p>
 
-![Aladdin, a personal AI assistant that lives on a TV box](docs/aladdin.webp)
+![Aladdin, a Personal Agent that runs locally on a TV box](docs/aladdin.webp)
 
-<h2 align="center">Close your laptop. Your AI assistant keeps working.</h2>
+<h2 align="center">Your Personal Agent lives on your TV box</h2>
 
 <p align="center">
-  A TV box can track tasks, research topics and build slides around the clock.<br>
+  Your agent runs locally. Your personal data is stored on the box.<br>
   <strong>A CNY 230 hardware budget is about <a href="#hardware-budget">1/30</a> the price of a Mac mini.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download-en.svg" width="140" alt="Download the Community Edition"></a>&nbsp;
-  <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="132" alt="Install guide"></a>&nbsp;
+  <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="132" alt="Install guide"></a><br>
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">China mirror</a>
 </p>
 
@@ -24,7 +24,9 @@
 
 ## Two assistants, one TV box
 
-Run Aladdin on your own RK3528 TV box with a model API of your choice. Start a task on your phone and close the tab. The box keeps working. Open the same workspace on your computer to check progress, ask for changes or download the result.
+Start a task on your phone and close the tab. Your RK3528 TV box keeps working. Open the same workspace on your computer to check progress, ask for changes or download the result.
+
+The box stores your conversations, files and long-term memory. When you use a model, the workspace sends the content needed for the task to the provider you choose.
 
 ### General Assistant
 

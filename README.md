@@ -3,18 +3,18 @@
   <strong>阿拉丁神灯</strong> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.en.md">English</a>
 </p>
 
-![阿拉丁神灯 · 住在电视盒子里的个人 AI 助理](docs/aladdin.webp)
+![阿拉丁神灯 · 在机顶盒上本地运行的 Personal Agent](docs/aladdin.webp)
 
-<h2 align="center">电脑关了，AI 助理还在忙</h2>
+<h2 align="center">机顶盒里，住着你的 Personal&nbsp;Agent</h2>
 
 <p align="center">
-  让电视盒子查资料、盯进度、做 PPT。<br>
+  助理本地运行，个人数据本地保存。<br>
   <strong>¥230 硬件预算 ≈ Mac mini 的 <a href="#本地部署的硬件预算">1/30</a></strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download.svg" width="140" alt="下载社区版"></a>&nbsp;
-  <a href="INSTALL.md"><img src="docs/guide.svg" width="132" alt="安装指南"></a>&nbsp;
+  <a href="INSTALL.md"><img src="docs/guide.svg" width="132" alt="安装指南"></a><br>
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">国内下载安装器</a>
 </p>
 
@@ -24,7 +24,9 @@
 
 ## 一台盒子，两位助理
 
-阿拉丁神灯运行在你自己的 RK3528 电视盒子上，模型 API 由你选择。用手机交代任务后就可以关掉浏览器。回到电脑前，打开同一个工作台就能看进度、改要求、下载成果。
+用手机交代任务，关掉浏览器，RK3528 机顶盒会继续工作。回到电脑前，打开同一个工作台就能看进度、改要求、下载成果。
+
+你的对话、文件和长期记忆都保存在机顶盒里。调用模型时，工作台会把完成任务所需的内容发送给你选择的模型服务。
 
 ### 全能助理
 

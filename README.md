@@ -13,42 +13,43 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.10"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
   <a href="INSTALL.md"><img src="docs/guide.svg" width="84" alt="安装指南"></a>
   <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="在闲鱼购买已安装阿拉丁神灯的整机"><img src="docs/xianyu.svg" width="98" alt="闲鱼购买成品"></a><br>
-  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">国内下载安装器</a>
+  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-install.sh">国内下载安装器</a>
 </p>
 
-![全能助理工作台。左侧是任务，中间是洱海骑行手记，右侧是对话和可下载的清单](docs/assistant.png)
+![桌面工作台展示洱海骑行任务、可交互的手记和可下载的行前清单](docs/assistant.png)
 
-<p align="center"><sub>洱海骑行手记和可下载的清单，由全能助理制作。截图使用演示数据。</sub></p>
+<p align="center"><sub>桌面工作台 · 在同一个任务里改路线、预览手记、下载清单。截图使用演示数据。</sub></p>
 
-## 一台盒子，两位助理
+## 一个助理，随时交代，随时接着做
 
-用手机交代任务，关掉浏览器，RK3528 机顶盒会继续工作。回到电脑前，打开同一个工作台就能看进度、改要求、下载成果。
+在手机上交代一件事，关掉网页，盒子会继续工作。回到电脑前，打开同一个工作台就能查看进度、补充要求或下载成果。无需注册平台账号或在线激活。
 
-你的对话、文件和长期记忆都保存在机顶盒里。调用模型时，工作台会把完成任务所需的内容发送给你选择的模型服务。
+<p align="center">
+  <img width="31%" alt="助理对话，按用途整理露营装备" src="docs/followup.png">
+  <img width="31%" alt="任务列表，搜索历史任务或按状态筛选" src="docs/tasks.png">
+  <img width="31%" alt="工具目录，打开知识库、资源管理或 AI 浏览器" src="docs/tools.png">
+</p>
 
-### 全能助理
+### 助理 · 持续跟进
+
+> 帮我盯一下周末露营的装备。等大家定了日期，再提醒我买菜。
+
+助理会记下要跟进的事，区分哪些在等你回复、哪些已定时。需要做一份分工表时，可以直接在对话里交代，再从「跟进事项」打开关联任务。你也可以指定要长期记住的偏好。
+
+### 任务 · 直接开工
 
 > 沿洱海西岸慢慢骑半天，挑三站，留点时间喝咖啡。再给我一份能离线看的清单。
 
-它能浏览网页、检索你的知识库、运行 Python 和 Bash，把资料做成文档、表格或演示文稿。你可以在对话里继续修改文件。
+目标明确时，打开「任务」，点「新任务」，填好目标就能开始执行。任务可以浏览网页、检索知识库、运行 Python 和 Bash，生成文档、表格和演示文稿。按名称搜索或按状态筛选，就能回到原任务继续修改。
 
-### 事项跟进助理
+### 工具 · 管理工作台
 
-> 先把露营装备按搭营、用餐、保暖分好。等大家定了日期，再提醒我买菜。
+手机上的「工具」集中放置自动任务、知识库、频道管理、资源管理、AI 浏览器和设置。打开 AI 浏览器就能直接点击、滚动和输入，助理需要你登录时会在对话里提示。
 
-它会区分哪些事在等你回复、哪些已定时、哪些还要等条件满足。你可以从对话打开关联任务，也可以让它长期记住你指定的偏好。
-
-<details>
-<summary><strong>查看事项跟进工作台</strong></summary>
-
-![事项跟进助理把露营清单、定时提醒和待确认事项放在同一页，使用演示数据](docs/followup.png)
-
-</details>
-
-工作台还集成了资源管理、自动任务、知识库、频道管理和 AI 浏览器。无需注册平台账号或在线激活。
+对话、文件和长期记忆保存在盒子上。调用模型时，工作台会把完成任务所需的内容发送给你选择的模型服务。
 
 ## 本地部署的硬件预算
 
@@ -70,7 +71,7 @@
 ## 开始使用
 
 1. **检查系统**　盒子需要运行兼容的 ARM64 Linux。原厂 Android 不能直接安装。先看[设备要求和联网方式](INSTALL.md)。
-2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.9。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。
+2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.10。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。
 3. **接入模型**　[首次打开工作台](INSTALL.md#第一次进入工作台)后先更换访问码，再到「设置 → 模型服务」填写 API 地址、模型名和密钥，点击「保存并测试模型」。
 
 社区版工作台和助理引擎是**闭源应用**，[个人非商业使用](PERSONAL-LICENSE.txt)免费。设备工具、安装脚本和 SDK 按 [MIT](LICENSE) 开源。

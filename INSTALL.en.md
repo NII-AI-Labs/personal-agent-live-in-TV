@@ -19,19 +19,19 @@ Use the full package for your first install. It includes ARM64 Node.js, Python a
 
 ## Verify and install
 
-The [official GitHub prerelease](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9) and [Shanghai mirror](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh) provide identical files. You can install without Git or a GitHub account. Run these commands in a new folder. Check the installer hash against this trusted guide before running it. OpenSSL 3 is required.
+The [official GitHub prerelease](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.10) and [Shanghai mirror](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-install.sh) provide identical files. You can install without Git or a GitHub account. Run these commands in a new folder. Check the installer hash against this trusted guide before running it. OpenSSL 3 is required.
 
 ```sh
 pkg=aladdin-install.sh
-curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/$pkg ||
-  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.9/$pkg
-echo '493cc582fcba06d8b85f0810c530bf9cc3a5aa327e16c0c1f5ef87db2e5af352  aladdin-install.sh' | sha256sum -c - &&
+curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/$pkg ||
+  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.10/$pkg
+echo 'fbb724bd9290ec76dcded3a73eef7c7e5ecc32036a36d0d0a7f92d8054ec22f9  aladdin-install.sh' | sha256sum -c - &&
   bash aladdin-install.sh
 ```
 
 The script tries OSS, then GitHub on a failed download or verification. Use `bash aladdin-install.sh github` to force GitHub. For an offline install with system dependencies already installed, copy all four files below into one folder. Verify the script hash above, then run `bash aladdin-install.sh --offline`. Stop on any error. Read the license with `bash aladdin-install.sh --license`.
 
-[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz.sig)
+[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/personal-agent-rk3528-full.tgz.sig)
 
 Continue only if verification succeeds and you accept the [personal use license](PERSONAL-LICENSE.txt) (Chinese). The app is free for personal, noncommercial use. Internal business use, paid deployment, commercial delivery and sales of preinstalled devices require separate permission.
 
@@ -47,7 +47,7 @@ The service should report `active` and the health endpoint should return `{"ok":
 
 ## Application updates
 
-From rc.9, go to **Settings → Device → Application updates** on the local network. Check for updates to query the signed preview feed, download the package, then confirm the restart. No periodic checks or forced installs. To update offline, download [the application package](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-rk3528.pa-update) for a **newer** version from its release, then choose **Upload offline package**. This link is for rc.9 and cannot update an existing rc.9 installation.
+From rc.9, go to **Settings → Device → Application updates** on the local network. Check for updates to query the signed preview feed, download the package, then confirm the restart. No periodic checks or forced installs. To update offline, download [the application package](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-rk3528.pa-update) for a **newer** version from its release, then choose **Upload offline package**. This link upgrades rc.9 to rc.10.
 
 Both paths verify the signature and SHA-256. Installation waits for you to retry if a task is pending. Keep the device powered. The service restores the previous application if the new one fails its startup check. This does not restore database changes. Updates leave firmware, network settings, Node and Python alone. Remote sessions cannot install updates.
 

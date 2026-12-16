@@ -13,42 +13,43 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.10"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
   <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="84" alt="Install guide"></a>
   <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="Buy a TV box with Aladdin preinstalled"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
-  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">China mirror</a>
+  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-install.sh">China mirror</a>
 </p>
 
 ![The workspace shows a task list, an illustrated cycling itinerary for Erhai Lake, and a conversation with a downloadable checklist](docs/assistant.png)
 
 <p align="center"><sub>A cycling itinerary and a downloadable checklist in the Chinese workspace. Screenshots use sample data.</sub></p>
 
-## Two assistants, one TV box
+## One assistant, one workspace
 
-Start a task on your phone and close the tab. Your RK3528 TV box keeps working. Open the same workspace on your computer to check progress, ask for changes or download the result.
+Start on your phone and close the tab. Your RK3528 TV box keeps working. Open the same workspace on your computer to check progress, ask for changes or download the result. No platform account or online activation is required.
 
-The box stores your conversations, files and long-term memory. When you use a model, the workspace sends the content needed for the task to the provider you choose.
+<p align="center">
+  <img width="31%" alt="Assistant organizing a camping trip" src="docs/followup.png">
+  <img width="31%" alt="Tasks with search and status filters" src="docs/tasks.png">
+  <img width="31%" alt="Tools and settings" src="docs/tools.png">
+</p>
 
-### General Assistant
-
-> Plan a leisurely half-day ride along the west shore of Erhai Lake. Pick three stops, leave time for coffee and give me a checklist I can use offline.
-
-It can browse the web, search your knowledge base, run Python and Bash, and create documents, spreadsheets and presentations. Ask for revisions in the same conversation.
-
-### Follow-up Assistant
+### Assistant · Follow up over time
 
 > Sort our camping gear into shelter, cooking and warm clothing. Once we pick a date, remind me to buy groceries.
 
-See what needs your reply, what’s scheduled and what’s waiting on a decision. Open linked tasks from the conversation and choose which preferences to save in long-term memory.
+See what needs your reply and what’s scheduled. Ask for a packing spreadsheet in the conversation, open the linked task, and choose which preferences to keep in long-term memory.
 
-<details>
-<summary><strong>See the Follow-up Assistant</strong></summary>
+### Tasks · Start work directly
 
-![A camping checklist alongside scheduled reminders and items waiting for a reply, using sample data](docs/followup.png)
+> Plan a leisurely half-day ride along the west shore of Erhai Lake. Pick three stops, leave time for coffee and give me a checklist I can use offline.
 
-</details>
+Open Tasks and tap New task to get started. Tasks can browse the web, search your knowledge base, run Python and Bash, and create documents, spreadsheets and presentations. Search by title or filter by status to pick up where you left off.
 
-The workspace also includes resource management, scheduled tasks, a knowledge base, chat channels and an AI browser. No platform account or online activation is required.
+### Tools · Manage your workspace
+
+Find scheduled tasks, the knowledge base, channels, resources, the AI browser and settings in Tools. Click, scroll or type in the browser at any time. If a site needs you to sign in, the assistant will ask in the conversation.
+
+The box stores your conversations, files and long-term memory. When you use a model, the workspace sends the content needed for the task to the provider you choose.
 
 ## Hardware budget
 
@@ -70,7 +71,7 @@ The box runs tasks, manages files and hosts the browser. **You supply the API fo
 ## Get started
 
 1. **Check your system.** You need compatible ARM64 Linux. Stock Android cannot run the installer. See [device and network requirements](INSTALL.en.md).
-2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.9. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
+2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.10. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
 3. **Connect your model.** [Open the workspace](INSTALL.en.md#open-the-workspace), change the access code and enter your API base URL, model name and key under Settings → Model services. Save and test the connection.
 
 The workspace and assistant engine are **closed source** and free for [personal, noncommercial use](PERSONAL-LICENSE.txt). The device tools, installer and SDK are open source under the [MIT license](LICENSE).
@@ -96,7 +97,7 @@ node --test
 node examples/server.mjs
 ```
 
-The example listens on loopback only. To connect it to the app, run it on the same box as the workspace. Under Resource management → MCP, add `http://127.0.0.1:8791/mcp`, enable it and test the connection. With a tool-capable model, ask the General Assistant to convert 25°C. Expect 77°F.
+The example listens on loopback only. To connect it to the app, run it on the same box as the workspace. Under Resource management → MCP, add `http://127.0.0.1:8791/mcp`, enable it and test the connection. With a tool-capable model, create a task to convert 25°C. Expect 77°F.
 
 </details>
 

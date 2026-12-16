@@ -1,6 +1,6 @@
 {
   "name": "personal-agent-tv-tools",
-  "version": "0.3.0-rc.9",
+  "version": "0.3.0-rc.10",
   "private": true,
   "license": "MIT",
   "description": "阿拉丁神灯 社区版设备工具与只读 MCP 示例",

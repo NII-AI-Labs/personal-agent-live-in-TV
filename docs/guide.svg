@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="44" viewBox="0 0 136 44" role="img" aria-label="安装指南">
+  <path fill="#007f88" d="M6 4H130v3h3v3h3v28h-3v3h-3v3H6v-3H3v-3H0V10h3v-3h3Z"/>
+  <path fill="#0b2b48" d="M6 0H130v3h3v3h3v28h-3v3h-3v3H6v-3H3v-3H0V6h3v-3h3Z"/>
+  <path fill="#245576" d="M6 0h124v2H6z"/>
+  <g transform="translate(19 10)" fill="#78f4e1">
+    <path fill-rule="evenodd" d="M0 2h8v1h4V2h8v15h-8v2H8v-2H0zM2 4v11h5v1h2V6H7V4zm16 0h-5v2h-2v10h2v-1h5z"/>
+  </g>
+  <text x="82" y="25.5" text-anchor="middle" fill="#f2fbff" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-weight="700" font-size="16">安装指南</text>
+</svg>

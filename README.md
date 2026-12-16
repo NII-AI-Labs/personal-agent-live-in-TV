@@ -1,58 +1,89 @@
-<h1 align="center">
-  <img src="docs/lamp.svg" width="100%" alt="阿拉丁神灯 · 住在电视盒子里的个人 AI 助理">
-</h1>
-
-<p align="center"><img src="docs/logo.svg" width="38" height="38" alt="神灯图标" align="middle">　<strong>一台闲置电视盒子，就能让你的 AI 助理全天候待命。</strong></p>
-
-<p align="center">阿拉丁神灯由 <a href="https://github.com/NII-AI-Labs"><strong>NII-AI-Labs</strong></a> 维护。</p>
-
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8">下载首个社区版</a> ·
-  <a href="INSTALL.md">安装指南</a> ·
-  <a href="#界面预览">界面预览</a> ·
-  <a href="sdk/README.md">接入自己的工具</a> ·
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues">反馈问题</a>
+  <sub><img src="docs/logo.svg" width="22" height="22" alt=""></sub>
+  <strong>阿拉丁神灯</strong> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.en.md">English</a>
 </p>
 
-## 小盒子能做什么
+![阿拉丁神灯 · 住在电视盒子里的个人 AI 助理](docs/aladdin.webp)
 
-早晨在手机上说一句「帮我整理周末露营清单」，让助理把要准备的东西分好类。关掉浏览器，盒子继续处理。晚上回到电脑前，你还能在同一个工作台查看清单、补充要求、安排提醒。
+<h2 align="center">电脑关了，AI 助理还在忙</h2>
 
-**不用独立显卡，不用接显示器，也不用让电脑一直开着。** 盒子负责文件、知识库、浏览器和任务执行。模型推理由你配置的 API 提供，盒子无需加载大模型。
+<p align="center">
+  让电视盒子查资料、盯进度、做 PPT。<br>
+  <strong>¥230 硬件预算 ≈ Mac mini 的 <a href="#本地部署的硬件预算">1/30</a></strong>
+</p>
 
-| 在一台普通电视盒子上实测 | 结果 |
+<p align="center">
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8"><img src="docs/download.svg" width="140" alt="下载社区版"></a>&nbsp;
+  <a href="INSTALL.md"><img src="docs/guide.svg" width="132" alt="安装指南"></a>
+</p>
+
+![全能助理工作台。左侧是任务，中间是洱海骑行手记，右侧是对话和可下载的清单](docs/assistant.png)
+
+<p align="center"><sub>洱海骑行手记和可下载的清单，由全能助理制作。截图使用演示数据。</sub></p>
+
+## 一台盒子，两位助理
+
+阿拉丁神灯运行在你自己的 RK3528 电视盒子上，模型 API 由你选择。用手机交代任务后就可以关掉浏览器。回到电脑前，打开同一个工作台就能看进度、改要求、下载成果。
+
+### 全能助理
+
+> 沿洱海西岸慢慢骑半天，挑三站，留点时间喝咖啡。再给我一份能离线看的清单。
+
+它能浏览网页、检索你的知识库、运行 Python 和 Bash，把资料做成文档、表格或演示文稿。你可以在对话里继续修改文件。
+
+### 事项跟进助理
+
+> 先把露营装备按搭营、用餐、保暖分好。等大家定了日期，再提醒我买菜。
+
+它会区分哪些事在等你回复、哪些已定时、哪些还要等条件满足。你可以从对话打开关联任务，也可以让它长期记住你指定的偏好。
+
+<details>
+<summary><strong>查看事项跟进工作台</strong></summary>
+
+![事项跟进助理把露营清单、定时提醒和待确认事项放在同一页，使用演示数据](docs/followup.png)
+
+</details>
+
+工作台还集成了资源管理、自动任务、知识库、频道管理和 AI 浏览器。无需注册平台账号或在线激活。
+
+## 本地部署的硬件预算
+
+**有闲置的兼容电视盒子，就能省下整笔购机费。** 如果打算新买一台，我们以 ¥230 的预算为例。
+
+![硬件预算示例。RK3528 电视盒子 230 元，约为 M6 Mac mini 起售价 6,999 元的三十分之一](docs/budget.svg)
+
+¥230 ÷ [¥6,999](https://www.apple.com.cn/newsroom/2026/08/apple-unveils-powerful-mac-mini-with-m6-and-m5-pro/) ≈ **3.3%**。对比基准是 M6 Mac mini 在中国大陆的首发起售价。这里只算主机购置费，盒子的价格随配置和渠道变化。两者算力不同，电费和模型 API 费用另计。
+
+| 项目 | R69MAX 电视盒子实测 |
 | --- | --- |
-| 设备 | R69MAX · RK3528 · 4 核 · 4 GB 内存 · 32 GB 存储 |
-| 系统 | ARM64 Linux · systemd · 无需 Docker |
-| 工作台服务内存 | 约 149 MiB，来自这台盒子常驻服务的一次采样，未计入整个系统 |
-| 实际任务 | 检索本地知识库、生成和修改 PPT、检查排版、运行 Python 与 Bash |
+| 硬件 | RK3528 四核，4 GB 内存，32 GB 存储 |
+| 系统 | ARM64 Linux + systemd，无需 Docker、显示器或独立显卡 |
+| 内存 | 工作台常驻服务约 149 MiB，来自一次采样 |
+| 任务 | 检索本地知识库、生成和修改 PPT、检查排版、运行 Python 和 Bash |
 
-这是已验证的配置。浏览器、文档转换和并发任务会增加资源占用，暂未验证最低内存。设备需要能运行兼容的 ARM64 Linux，原厂 Android 系统不能直接安装。
+盒子负责执行任务、管理文件和运行浏览器，**模型推理由你配置的 API 提供**。浏览器、文档转换和并发任务会增加内存占用。尚未验证最低内存要求。
 
-> **社区版适用范围**　工作台和助理引擎是闭源应用，个人非商业使用免费。设备工具、配网页适配、安装与验签脚本、MCP SDK 和示例采用 MIT 许可。首次安装请下载 [RK3528 完整包及签名](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)，GitHub 自动生成的源码压缩包仅包含公开工具。
+## 开始使用
 
-## 界面预览
+1. **检查系统**　盒子需要运行兼容的 ARM64 Linux。原厂 Android 不能直接安装。先看[设备要求和联网方式](INSTALL.md)。
+2. **下载并验签**　在[社区预发布版 v0.3.0-rc.8](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8) 选择 RK3528 完整包、同名的 `.sha256` 和 `.sig`，按[安装指南](INSTALL.md#验证和安装)操作。GitHub 的 Source code 压缩包只含公开工具。
+3. **接入模型**　[首次打开工作台](INSTALL.md#第一次进入工作台)后先更换访问码，再到「设置 → 模型服务」填写 API 地址、模型名和密钥，点击「保存并测试模型」。
 
-全能助理将半日骑行路线整理成图文手记，并生成可下载的清单。截图来自本地工作台，使用模拟对话和演示数据。
+社区版工作台和助理引擎是**闭源应用**，[个人非商业使用](PERSONAL-LICENSE.txt)免费。设备工具、安装脚本和 SDK 按 [MIT](LICENSE) 开源。
 
-![全能助理的对话、任务文件和图文成果](docs/assistant.png)
+## 工具与开发
 
-事项跟进助理把日常安排分成等待回复、定时跟进和等待条件等状态，可以从对话直接查看关联任务。
-
-![事项跟进助理的状态列表和关联任务](docs/followup.png)
-
-| 助理 | 可以交给它的事 |
+| 入口 | 用途 |
 | --- | --- |
-| 事项跟进助理 | 记录待办、跟进进度、整理回复、确认下一步，结合用户允许保存的长期记忆持续跟进 |
-| 全能助理 | 查阅知识库、浏览网页、运行隔离任务，制作演示文稿、文档和表格 |
+| [SDK](sdk/README.md) | 用 Node.js 接入自己的只读 MCP 工具，无第三方运行时依赖 |
+| [设备](device/rk3528/) | 安装 Python 环境、systemd 服务，以及适用于兼容固件的热点和配网页 |
+| [验签](verify-install.sh) | 解压前使用[发布公钥](release-ed25519.pub)核验签名和文件摘要 |
+| [管理](agentctl) | 用 `bash agentctl status` 查看工作台地址和服务状态 |
 
-同一个工作台还可以管理资源、定时任务、聊天频道和 AI 浏览器。设备无需外接屏幕，无需注册平台账号或在线激活。
+<details>
+<summary><strong>运行第一个 MCP 工具</strong> · 无需配置模型</summary>
 
-## 从这里开始
-
-- **想试试工具开发**　运行下面的示例，在本机启动一个只读的温度换算工具。无需下载模型或安装应用。[SDK 文档](sdk/README.md)包含工具接入、模型服务和参数示例。
-- **想在盒子上安装**　先查看[系统要求和联网方式](INSTALL.md)。从[发布页](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)下载带签名的安装包。
-- **已有工作台**　使用 `bash agentctl status` 查看本机服务与工作台入口。管理员可以运行 `sudo bash agentctl restart` 重启工作台，请先等进行中的任务结束。
+使用 Node.js 22.16 或更高版本，在电脑上运行温度换算示例。
 
 ```sh
 git clone https://github.com/NII-AI-Labs/personal-agent-live-in-TV.git
@@ -61,24 +92,14 @@ node --test
 node examples/server.mjs
 ```
 
-SDK 示例要求 Node.js 22.16 或更高版本，默认只监听本机回环地址。温度换算示例传入 25°C 时应返回 77°F。
+示例仅监听本机回环地址，输入 25°C 应返回 77°F。在工作台所在设备上运行时，可按 [SDK 指南](sdk/README.md)将它接入「资源管理 → MCP」。
 
-## 数据和服务
+</details>
 
-对话、文件和配置保存在设备上。你需要自行配置模型 API，模型会收到完成任务所需的请求内容。启用图片生成、语音识别、朗读、聊天频道、联网浏览或 cpolar 远程访问后，相关数据也会经过相应的外部服务。请按需配置并了解服务费用。切勿在 Issue 中提供密钥、设备访问码、私人文件或远程访问地址。
+<details>
+<summary><strong>开发、测试和设备维护</strong></summary>
 
-## 仓库内容
-
-| 路径 | 用途 |
-| --- | --- |
-| [sdk/](sdk/) | 无第三方运行时依赖的只读 MCP 服务开发工具、示例和测试 |
-| [device/rk3528/](device/rk3528/) | ARM64 Linux 安装、Python 环境准备、systemd 服务和兼容固件的热点与配网页适配 |
-| [verify-install.sh](verify-install.sh) | 使用[发布公钥](release-ed25519.pub)在解压前验证签名和文件摘要 |
-| [agentctl](agentctl) | 查看本机工作台地址，启动、停止或重启工作台 |
-
-配网页依赖兼容固件提供的网络控制服务和热点。普通 Linux 设备可以自行配置系统网络。运行安装脚本需要完整的应用发行包。
-
-### 本地开发与测试
+在仓库根目录运行以下命令。验签测试需要 OpenSSL 3，配网页 Python 测试需要 aiohttp。将 `TEST_BROWSER` 设为本机 Chromium 或 Chrome 可执行文件的完整路径即可运行浏览器测试。
 
 ```sh
 npm ci
@@ -88,10 +109,14 @@ python3 -m unittest discover -s device/rk3528/hotspot
 python3 -m unittest discover -s device/rk3528/portal/tests
 ```
 
-验签测试使用 OpenSSL 3。设置 `TEST_BROWSER` 为本机 Chromium 或 Chrome 可执行文件的完整路径即可运行配网页浏览器测试。配网页 Python 测试需安装 aiohttp。
+配网页依赖兼容固件的网络控制服务和热点。普通 Linux 设备请使用系统网络工具。安装工作台需要完整发行包。等任务结束后，管理员可用 `sudo bash agentctl restart` 重启工作台。
 
-## 许可
+</details>
 
-- 本仓库的工具源代码、SDK、示例和开发文档按 [MIT](LICENSE) 许可提供，允许商业使用。第三方依赖遵循各自的许可证。
-- 社区应用适用[个人使用许可](PERSONAL-LICENSE.txt)。本仓库不包含应用核心源码。界面截图仅供产品展示，产品名称、商标、图标、横幅和截图不在工具源码的 MIT 许可范围内。
-- 商业合作可通过 [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) 提出联系请求。请勿公开个人联系方式或敏感商务信息。
+## 数据与许可
+
+对话、文件和配置保存在盒子上。模型服务会收到执行任务所需的请求内容。图片生成、语音识别与朗读、聊天频道、联网浏览和 cpolar 远程访问会按启用情况把相关数据传给对应服务，可能产生费用。
+
+本仓库的工具源码、SDK、示例和开发文档采用 [MIT 许可](LICENSE)，可商用。第三方依赖遵循各自许可。仓库不含[社区应用](PERSONAL-LICENSE.txt)核心源码。产品名称、商标、图标、横幅和截图不在工具源码的 MIT 许可范围内。
+
+阿拉丁神灯由 [NII-AI-Labs](https://github.com/NII-AI-Labs) 维护。欢迎通过 [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) 反馈问题或提出商业合作联系请求。请勿公开密钥、设备访问码、私人文件、远程地址、个人联系方式或敏感商务信息。

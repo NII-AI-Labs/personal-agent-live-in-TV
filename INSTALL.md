@@ -1,5 +1,7 @@
 # 在 RK3528 上安装阿拉丁神灯社区版
 
+[返回首页](README.md) · **中文** / [English](INSTALL.en.md)
+
 ## 准备设备
 
 需要使用 systemd 的 ARM64 Linux，支持 DynamicUser、LoadCredential 和非特权用户命名空间。请确认系统架构是 `aarch64`。安装会创建独立的本机服务。升级会短暂重启工作台，正在运行任务时请先等待任务完成。升级前停止工作台并备份数据和配置，备份含密钥，请妥善保管。

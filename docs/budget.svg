@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="172" viewBox="0 0 840 172" role="img" aria-labelledby="budget">
+  <title id="budget">RK3528 · CNY 230 ≈ 1/30 × Mac mini M6 · CNY 6,999</title>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#061932"/><stop offset="1" stop-color="#073855"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff4c9"/><stop offset=".72" stop-color="#ffe49c"/><stop offset=".72" stop-color="#ffc34c"/>
+    </linearGradient>
+    <path id="star" d="M-2-8h4v5h2v1h4v4H4v1H2v5h-4V3h-2V2h-4v-4h4v-1h2z"/>
+    <path id="ratio" fill-rule="evenodd" d="M0 14h7V7h7V0h14v56h10v7H0v-7h14V21H0z
+      M45 63v-14h7V35h7V21h7V7h7V0h7v14h-7v14h-7v14h-7v14h-7v7z
+      M87 0h35v7h7v21h-7v7h7v21h-7v7H87V52h28V37H94V26h21V11H87z
+      M146 0h28v7h7v49h-7v7h-28v-7h-7V7h7z M153 11v41h14V11z"/>
+  </defs>
+  <path fill="url(#night)" d="M8 0h824v4h4v4h4v156h-4v4h-4v4H8v-4H4v-4H0V8h4V4h4z"/>
+  <g fill="#84d9ed">
+    <path d="M26 29h3v3h-3zM242 25h3v3h-3zM283 101h3v3h-3zM309 40h2v2h-2zM561 21h3v3h-3zM532 76h2v2h-2zM580 111h3v3h-3zM740 29h3v3h-3zM806 17h2v2h-2z"/>
+    <use href="#star" transform="translate(554 58) scale(.65)"/>
+  </g>
+  <g fill="#ffd778">
+    <use href="#star" x="65" y="45"/><use href="#star" transform="translate(91 33) scale(.55)"/>
+    <use href="#star" transform="translate(298 77) scale(.65)"/>
+  </g>
+  <!-- The box and the desktop are shown as front views. -->
+  <g transform="translate(30 68)">
+    <path fill="#010f22" d="M3 6h87v27H3zM9 33h12v4H9zm63 0h12v4H72z"/>
+    <path fill="#327899" d="M0 6h3V3h4V0h79v3h4v3h3v24h-3v3H3v-3H0z"/>
+    <path fill="#0b1c36" d="M3 10h87v20H3z"/>
+    <path fill="#70b8ca" d="M3 7h87v3H3z"/>
+    <path fill="#4ff4df" d="M13 18h10v4H13z"/>
+    <path fill="#316385" d="M61 17h9v6h-9zm14 0h9v6h-9z"/>
+  </g>
+  <g transform="translate(719 47)">
+    <path fill="#06162a" d="M10 47h70v11H10z"/>
+    <path fill="#bcd2e1" d="M0 7h3V3h4V0h76v3h4v4h3v40h-3v4H3v-4H0z"/>
+    <path fill="#e3f0f7" d="M3 5h84v38H3z"/>
+    <path fill="#7c99b8" d="M0 43h90v4H0z"/>
+    <path fill="#23405b" d="M11 24h14v5H11zm20 0h14v5H31zm39-1h7v7h-7z"/>
+    <path fill="#fff" d="M55 24h4v4h-4z"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-weight="600" font-size="22">
+    <text x="146" y="58" fill="#ffdb88">RK3528</text>
+    <text x="697" y="58" fill="#acceeb" text-anchor="end">Mac mini M6</text>
+    <g font-weight="750" font-size="37" fill="#f5faff">
+      <text x="144" y="102">¥230</text>
+      <text x="698" y="102" text-anchor="end">¥6,999</text>
+    </g>
+  </g>
+  <use href="#ratio" x="330" y="42" fill="#ab5a0a"/>
+  <use href="#ratio" x="330" y="36" fill="url(#gold)"/>
+  <!-- One highlighted segment out of thirty. -->
+  <path d="M32 139H808" stroke="#3e7192" stroke-width="12" stroke-dasharray="22 4"/>
+  <path d="M32 139H54" stroke="#ffc24b" stroke-width="12"/>
+</svg>

@@ -4,6 +4,8 @@
 
 <p align="center"><img src="docs/logo.svg" width="38" height="38" alt="神灯图标" align="middle">　<strong>一台闲置电视盒子，就能让你的 AI 助理全天候待命。</strong></p>
 
+<p align="center">阿拉丁神灯由 <a href="https://github.com/NII-AI-Labs"><strong>NII-AI-Labs</strong></a> 维护。</p>
+
 <p align="center">
   <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8">下载首个社区版</a> ·
   <a href="INSTALL.md">安装指南</a> ·

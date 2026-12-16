@@ -13,8 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8"><img src="docs/download.svg" width="140" alt="下载社区版"></a>&nbsp;
-  <a href="INSTALL.md"><img src="docs/guide.svg" width="132" alt="安装指南"></a>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download.svg" width="140" alt="下载社区版"></a>&nbsp;
+  <a href="INSTALL.md"><img src="docs/guide.svg" width="132" alt="安装指南"></a>&nbsp;
+  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">国内下载安装器</a>
 </p>
 
 ![全能助理工作台。左侧是任务，中间是洱海骑行手记，右侧是对话和可下载的清单](docs/assistant.png)
@@ -66,7 +67,7 @@
 ## 开始使用
 
 1. **检查系统**　盒子需要运行兼容的 ARM64 Linux。原厂 Android 不能直接安装。先看[设备要求和联网方式](INSTALL.md)。
-2. **下载并验签**　在[社区预发布版 v0.3.0-rc.8](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8) 选择 RK3528 完整包、同名的 `.sha256` 和 `.sig`，按[安装指南](INSTALL.md#验证和安装)操作。GitHub 的 Source code 压缩包只含公开工具。
+2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.9。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。
 3. **接入模型**　[首次打开工作台](INSTALL.md#第一次进入工作台)后先更换访问码，再到「设置 → 模型服务」填写 API 地址、模型名和密钥，点击「保存并测试模型」。
 
 社区版工作台和助理引擎是**闭源应用**，[个人非商业使用](PERSONAL-LICENSE.txt)免费。设备工具、安装脚本和 SDK 按 [MIT](LICENSE) 开源。

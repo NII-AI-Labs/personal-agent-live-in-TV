@@ -32,17 +32,44 @@ if [[ ! -d $prefix/extra/execution ]]; then
 fi
 release=$(mktemp -d "$prefix/release-XXXXXXXX")
 install -m755 "$node_bin" "$release/node"
-cp -R dist node_modules licenses PERSONAL-LICENSE.txt VERSION "$release/"
+cp -R dist node_modules licenses PERSONAL-LICENSE.txt VERSION update.mjs update-service.mjs "$release/"
 chmod -R a+rX "$release"
 systemd-run --wait --pipe --collect -p DynamicUser=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ProtectHome=yes -p PrivateTmp=yes "$release/node" "$release/dist/server.mjs" --check-execution
 previous="$(readlink "$prefix/current" || true)"
 if [[ -f $unit ]]; then cp -p "$unit" "$release/previous.service"; fi
+getent group rk-agent-update >/dev/null || groupadd --system rk-agent-update
+cat > /etc/systemd/system/rk-personal-agent-update.socket <<'UNIT'
+[Unit]
+Description=Local application update socket
+[Socket]
+ListenStream=/run/rk-personal-agent-update.sock
+SocketMode=0660
+SocketGroup=rk-agent-update
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target
+UNIT
+cat > /etc/systemd/system/rk-personal-agent-update.service <<'UNIT'
+[Unit]
+Description=Verify and switch signed Personal Agent application releases
+[Service]
+ExecStart=/opt/rk-personal-agent/current/node /opt/rk-personal-agent/current/update-service.mjs
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/rk-personal-agent
+UMask=0022
+MemoryMax=384M
+TasksMax=48
+UNIT
 cat > "$unit" <<'UNIT'
 [Unit]
 Description=Personal Agent Community workspace
 After=network.target
 [Service]
 DynamicUser=yes
+SupplementaryGroups=rk-agent-update
 StateDirectory=rk-personal-agent
 StateDirectoryMode=0700
 WorkingDirectory=/opt/rk-personal-agent/current
@@ -71,6 +98,7 @@ UNIT
 bash ./install-hotspot.sh
 ln -sfn "$release" "$prefix/current"
 systemctl daemon-reload
+systemctl enable --now rk-personal-agent-update.socket
 systemctl enable rk-personal-agent
 check_ready() {
   local port host

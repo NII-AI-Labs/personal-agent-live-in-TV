@@ -6,49 +6,50 @@
 
 Use ARM64 Linux with systemd, `DynamicUser`, `LoadCredential` and unprivileged user namespaces. Check that `uname -m` returns `aarch64`. The installer creates a separate service on the box. It does not flash firmware or replace Android.
 
-For an upgrade, wait for active tasks to finish, stop the service and back up your data and configuration first. Store backups securely because they contain keys. Expect a short interruption while the service restarts.
+For an upgrade, wait for active tasks to finish, back up your data and configuration first. Store backups securely because they contain keys. Expect a short interruption while the service restarts.
 
 On Debian or Armbian, these packages cover common system dependencies. The browser uses Chromium and presentation layout checks use LibreOffice Impress. Package names may vary by distribution.
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y git openssl bubblewrap util-linux curl fonts-noto-cjk chromium libreoffice-impress
+sudo apt-get install -y ca-certificates openssl bubblewrap util-linux curl fonts-noto-cjk chromium libreoffice-impress
 ```
 
 Use the full package for your first install. It includes ARM64 Node.js, Python and pinned Python dependencies. A slim package requires an existing compatible environment with Node.js 22.16 or later.
 
 ## Verify and install
 
-Download these three matching files from the [community prerelease](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8). The automatic Source code archives only contain the public tools.
-
-- `personal-agent-rk3528-full.tgz`
-- `personal-agent-rk3528-full.tgz.sha256`
-- `personal-agent-rk3528-full.tgz.sig`
-
-To download and verify on the box, run the following commands in a new, empty directory. Verification requires OpenSSL 3. Obtain the tools and public key from a trusted source and confirm the release version. If you downloaded all three files manually, start at `git clone` in the download directory.
+The [official GitHub prerelease](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9) and [Shanghai mirror](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh) provide identical files. You can install without Git or a GitHub account. Run these commands in a new folder. Check the installer hash against this trusted guide before running it. OpenSSL 3 is required.
 
 ```sh
-base=https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.8
-for suffix in '' .sha256 .sig; do
-  file="personal-agent-rk3528-full.tgz${suffix}"
-  curl --fail --location --retry 3 --output "$file" "$base/$file" || break
-done
-git clone --depth 1 --branch v0.3.0-rc.8 https://github.com/NII-AI-Labs/personal-agent-live-in-TV.git
-cd personal-agent-live-in-TV
-bash verify-install.sh ../personal-agent-rk3528-full.tgz
+pkg=aladdin-install.sh
+curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/$pkg ||
+  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.9/$pkg
+echo '493cc582fcba06d8b85f0810c530bf9cc3a5aa327e16c0c1f5ef87db2e5af352  aladdin-install.sh' | sha256sum -c - &&
+  bash aladdin-install.sh
 ```
+
+The script tries OSS, then GitHub on a failed download or verification. Use `bash aladdin-install.sh github` to force GitHub. For an offline install with system dependencies already installed, copy all four files below into one folder. Verify the script hash above, then run `bash aladdin-install.sh --offline`. Stop on any error. Read the license with `bash aladdin-install.sh --license`.
+
+[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz.sig)
 
 Continue only if verification succeeds and you accept the [personal use license](PERSONAL-LICENSE.txt) (Chinese). The app is free for personal, noncommercial use. Internal business use, paid deployment, commercial delivery and sales of preinstalled devices require separate permission.
 
 Ensure there is enough space in `/var/tmp` and `/opt`. The installer verifies the signature again before extraction and stops if verification fails.
 
 ```sh
-sudo bash verify-install.sh ../personal-agent-rk3528-full.tgz --install --accept-license
+sudo bash aladdin-install.sh --install --accept-license
 systemctl is-active rk-personal-agent
 curl --noproxy '*' http://127.0.0.1:8787/health
 ```
 
 The service should report `active` and the health endpoint should return `{"ok":true}`. The application lives in `/opt/rk-personal-agent/current`, alongside `VERSION`, `PERSONAL-LICENSE.txt` and `licenses/THIRD-PARTY.md`. Data lives in `/var/lib/rk-personal-agent`. Upgrades preserve data and configuration and reuse a compatible Python environment without automatically removing existing libraries.
+
+## Application updates
+
+From rc.9, go to **Settings → Device → Application updates** on the local network. Check for updates to query the signed preview feed, download the package, then confirm the restart. No periodic checks or forced installs. To update offline, download [the application package](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-rk3528.pa-update) for a **newer** version from its release, then choose **Upload offline package**. This link is for rc.9 and cannot update an existing rc.9 installation.
+
+Both paths verify the signature and SHA-256. Installation waits for you to retry if a task is pending. Keep the device powered. The service restores the previous application if the new one fails its startup check. This does not restore database changes. Updates leave firmware, network settings, Node and Python alone. Remote sessions cannot install updates.
 
 ## Open the workspace
 

@@ -4,47 +4,51 @@
 
 ## 准备设备
 
-需要使用 systemd 的 ARM64 Linux，支持 DynamicUser、LoadCredential 和非特权用户命名空间。请确认系统架构是 `aarch64`。安装会创建独立的本机服务。升级会短暂重启工作台，正在运行任务时请先等待任务完成。升级前停止工作台并备份数据和配置，备份含密钥，请妥善保管。
+需要使用 systemd 的 ARM64 Linux，支持 DynamicUser、LoadCredential 和非特权用户命名空间。请确认系统架构是 `aarch64`。安装会创建独立的本机服务。升级会短暂重启工作台，正在运行任务时请先等待任务完成。升级前备份数据和配置，备份含密钥，请妥善保管。
 
 Debian / Armbian 的常用系统依赖可按下列方式安装。浏览器使用 Chromium，演示文稿排版检查使用 LibreOffice Impress，其他发行版的包名可能不同。
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y git openssl bubblewrap util-linux curl fonts-noto-cjk chromium libreoffice-impress
+sudo apt-get install -y ca-certificates openssl bubblewrap util-linux curl fonts-noto-cjk chromium libreoffice-impress
 ```
 
 首次安装选完整包，包含 ARM64 Node.js、Python 及锁定的 Python 依赖。精简包适用于已有执行环境的设备，需要另外提供兼容的 Node.js 22.16 或更高版本。安装器不更新系统固件。
 
 ## 验证和安装
 
-请从[首个社区预发布版](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8)获取同一版本的三个文件。页面底部的 Source code 只有公开工具，无法单独启动工作台。
-
-- `personal-agent-rk3528-full.tgz`
-- `personal-agent-rk3528-full.tgz.sha256`
-- `personal-agent-rk3528-full.tgz.sig`
-
-也可以在盒子上新建一个空目录，进入该目录后按下面的命令下载并验证。需要 OpenSSL 3。请从可信渠道获取工具和公钥，并确认版本符合预期。若已手动下载三个文件，在下载目录中从 git clone 一行开始执行。
+[GitHub 官方发布页](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9)和[上海 OSS 镜像](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh)提供同一套文件。无需 Git 或 GitHub 账号。请在空目录中操作，先从可信的安装指南核对脚本 SHA-256，再运行。验签需要 OpenSSL 3。
 
 ```sh
-base=https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.8
-for suffix in '' .sha256 .sig; do
-  file="personal-agent-rk3528-full.tgz${suffix}"
-  curl --fail --location --retry 3 --output "$file" "$base/$file" || break
-done
-git clone --depth 1 --branch v0.3.0-rc.8 https://github.com/NII-AI-Labs/personal-agent-live-in-TV.git
-cd personal-agent-live-in-TV
-bash verify-install.sh ../personal-agent-rk3528-full.tgz
+pkg=aladdin-install.sh
+curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/$pkg ||
+  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.9/$pkg
+echo '493cc582fcba06d8b85f0810c530bf9cc3a5aa327e16c0c1f5ef87db2e5af352  aladdin-install.sh' | sha256sum -c - &&
+  bash aladdin-install.sh
 ```
+
+脚本优先从国内下载，下载或校验失败会自动尝试 GitHub。可用 `bash aladdin-install.sh github` 指定 GitHub。若盒子已装好系统依赖，也可从其他设备下载下列四个文件，放到盒子同一目录。按上面的方法核对脚本哈希，再运行 `bash aladdin-install.sh --offline` 离线验签。任何一步失败都请停止。运行 `bash aladdin-install.sh --license` 可离线阅读许可。
+
+[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/personal-agent-rk3528-full.tgz.sig)
 
 请先阅读 [社区应用个人使用许可](PERSONAL-LICENSE.txt)。应用仅供个人非商业使用。企业内部使用、收费代装、商业交付和预装销售需要另行授权。确认接受后再执行安装。安装命令会在解压之前重新核验签名，校验失败会停止。请确保 /var/tmp 和 /opt 有足够空间。
 
 ```sh
-sudo bash verify-install.sh ../personal-agent-rk3528-full.tgz --install --accept-license
+sudo bash aladdin-install.sh --install --accept-license
 systemctl is-active rk-personal-agent
 curl --noproxy '*' http://127.0.0.1:8787/health
 ```
 
 应用位置为 `/opt/rk-personal-agent/current`。随包可查 `VERSION`、`PERSONAL-LICENSE.txt` 和 `licenses/THIRD-PARTY.md`。数据目录为 `/var/lib/rk-personal-agent`。升级保留配置与数据，复用兼容的旧 Python 环境，不会自动卸载其中既有的库。
+
+## 更新应用
+
+从 rc.9 起，在局域网工作台打开**设置 → 设备 → 应用更新**。
+
+- **在线更新**　点击「检查更新」读取预发布渠道，优先使用国内镜像，失败后尝试 GitHub。下载完成后，再点击「安装并重启工作台」。默认不定时联网，不自动安装。
+- **离线更新**　用电脑或手机下载目标版本的 `.pa-update` 文件，再点「上传离线包」。只需要这一个文件。[本版离线包](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-rk3528.pa-update)为 rc.9，已安装 rc.9 的盒子需要等待更高版本。首次安装请使用上面的完整包。
+
+两种方式均校验签名、SHA-256、设备和版本。存在排队或运行中的任务时，请结束后再确认安装。保持供电。新版本启动检查失败会恢复旧程序，数据库变更需用备份恢复。更新保留配置、网络、Node 和 Python 环境，不刷固件。通过 cpolar 访问时没有更新入口。
 
 ## 第一次进入工作台
 

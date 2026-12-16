@@ -13,8 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8"><img src="docs/download-en.svg" width="140" alt="Download the Community Edition"></a>&nbsp;
-  <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="132" alt="Install guide"></a>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.9"><img src="docs/download-en.svg" width="140" alt="Download the Community Edition"></a>&nbsp;
+  <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="132" alt="Install guide"></a>&nbsp;
+  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.9/aladdin-install.sh">China mirror</a>
 </p>
 
 ![The workspace shows a task list, an illustrated cycling itinerary for Erhai Lake, and a conversation with a downloadable checklist](docs/assistant.png)
@@ -66,7 +67,7 @@ The box runs tasks, manages files and hosts the browser. **You supply the API fo
 ## Get started
 
 1. **Check your system.** You need compatible ARM64 Linux. Stock Android cannot run the installer. See [device and network requirements](INSTALL.en.md).
-2. **Download and verify.** Get the full RK3528 archive, its `.sha256` file and its `.sig` file from [Community Edition v0.3.0-rc.8](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.8). Follow the [verification and installation steps](INSTALL.en.md#verify-and-install). GitHub’s source archives contain only the public tools.
+2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.9. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
 3. **Connect your model.** [Open the workspace](INSTALL.en.md#open-the-workspace), change the access code and enter your API base URL, model name and key under Settings → Model services. Save and test the connection.
 
 The workspace and assistant engine are **closed source** and free for [personal, noncommercial use](PERSONAL-LICENSE.txt). The device tools, installer and SDK are open source under the [MIT license](LICENSE).

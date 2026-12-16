@@ -35,6 +35,10 @@ digest=$(openssl dgst -sha256 -binary "$tmp/archive" | od -An -v -tx1 | tr -d '[
 printf '%s  %s\n' "$digest" "$name" | cmp -s - "$tmp/digest" || {
   echo '文件内容或文件名与签名不符，已停止。' >&2; exit 1;
 }
+if [[ -n ${PA_EXPECTED_VERSION:-} && $(tar -xzOf "$tmp/archive" VERSION) != "$PA_EXPECTED_VERSION" ]]; then
+  echo "安装包版本不匹配。" >&2
+  exit 1
+fi
 echo "已验证发布签名和 SHA-256  $name  $digest"
 if [[ $# == 3 ]]; then
   mkdir "$tmp/payload"

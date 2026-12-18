@@ -19,6 +19,11 @@
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-install.sh">China mirror</a>
 </p>
 
+<p align="center">
+  <strong>Have a preinstalled box? <a href="GUIDE.en.md">Open the illustrated setup guide</a></strong> · <a href="https://nii-ai-labs.com/en/aladdin/guide/">Read on the NII site</a> · <a href="https://nii-ai-labs.com/en/aladdin/guide/aladdin.pdf">Offline PDF</a><br>
+  <a href="GUIDE.en.md#wifi">Connect Wi-Fi</a> · <a href="GUIDE.en.md#model">Connect a model</a> · <a href="GUIDE.en.md#wechat">Use WeChat</a> · <a href="GUIDE.en.md#remote">Set up remote access</a> · <a href="GUIDE.en.md#install">Install the web app</a>
+</p>
+
 ![The workspace shows a task list, an illustrated cycling itinerary for Erhai Lake, and a conversation with a downloadable checklist](docs/assistant.png)
 
 <p align="center"><sub>A cycling itinerary and a downloadable checklist in the Chinese workspace. Screenshots use sample data.</sub></p>
@@ -69,6 +74,10 @@ CNY 230 ÷ [CNY 6,999](https://www.apple.com.cn/newsroom/2026/08/apple-unveils-p
 The box runs tasks, manages files and hosts the browser. **You supply the API for model inference.** Browsing, document conversion and concurrent tasks use more memory. We haven’t established a minimum RAM requirement.
 
 ## Get started
+
+**Preinstalled box** · Start with the [setup guide](GUIDE.en.md). Steps 1–4 are enough for local use. WeChat works without a public URL.
+
+**Installing the software yourself**
 
 1. **Check your system.** You need compatible ARM64 Linux. Stock Android cannot run the installer. See [device and network requirements](INSTALL.en.md).
 2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.10. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).

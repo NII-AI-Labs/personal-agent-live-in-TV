@@ -19,6 +19,11 @@
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-install.sh">国内下载安装器</a>
 </p>
 
+<p align="center">
+  <strong>拿到预装盒子了？<a href="GUIDE.md">打开图文开箱手册</a></strong> · <a href="https://nii-ai-labs.com/aladdin/guide/">在 NII 官网阅读</a> · <a href="https://nii-ai-labs.com/aladdin/guide/aladdin.pdf">离线 PDF</a><br>
+  <a href="GUIDE.md#wifi">连接 Wi-Fi</a> · <a href="GUIDE.md#model">配置模型</a> · <a href="GUIDE.md#wechat">微信使用助理</a> · <a href="GUIDE.md#remote">公网访问</a> · <a href="GUIDE.md#install">安装到桌面</a>
+</p>
+
 ![桌面工作台展示洱海骑行任务、可交互的手记和可下载的行前清单](docs/assistant.png)
 
 <p align="center"><sub>桌面工作台 · 在同一个任务里改路线、预览手记、下载清单。截图使用演示数据。</sub></p>
@@ -69,6 +74,10 @@
 盒子负责执行任务、管理文件和运行浏览器，**模型推理由你配置的 API 提供**。浏览器、文档转换和并发任务会增加内存占用。尚未验证最低内存要求。
 
 ## 开始使用
+
+**预装整机**　跟着[开箱使用手册](GUIDE.md)完成前四步即可在家使用。用微信和助理对话也无需开启公网。
+
+**自行安装**
 
 1. **检查系统**　盒子需要运行兼容的 ARM64 Linux。原厂 Android 不能直接安装。先看[设备要求和联网方式](INSTALL.md)。
 2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.10。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。

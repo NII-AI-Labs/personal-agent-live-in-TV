@@ -2,6 +2,8 @@
 
 [Home](README.en.md) · [中文](INSTALL.md) / **English**
 
+> **Already installed?** Follow the [illustrated setup guide](GUIDE.en.md) to connect Wi-Fi, set up the model, chat in WeChat or install the web app on supported versions.
+
 ## Prepare the box
 
 Use ARM64 Linux with systemd, `DynamicUser`, `LoadCredential` and unprivileged user namespaces. Check that `uname -m` returns `aarch64`. The installer creates a separate service on the box. It does not flash firmware or replace Android.

@@ -33,8 +33,27 @@ fi
 release=$(mktemp -d "$prefix/release-XXXXXXXX")
 install -m755 "$node_bin" "$release/node"
 cp -R dist node_modules licenses PERSONAL-LICENSE.txt VERSION update.mjs update-service.mjs "$release/"
+mkdir "$release/portal"
+cp portal/{index.html,box.js,access.css,lamp.png} "$release/portal/"
 chmod -R a+rX "$release"
 systemd-run --wait --pipe --collect -p DynamicUser=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ProtectHome=yes -p PrivateTmp=yes "$release/node" "$release/dist/server.mjs" --check-execution
+# Check the service environment, not the installer's desktop. Browsing is optional.
+if ! systemd-run --quiet --wait --pipe --collect -p DynamicUser=yes -p NoNewPrivileges=yes -p ProtectHome=yes -p PrivateTmp=yes \
+  -p "EnvironmentFile=$etc/runtime.env" /bin/sh -s <<'CHECK_BROWSER'
+if [ -z "${DISPLAY:-}" ]; then
+  for tool in Xvfb xvfb-run xauth; do
+    command -v "$tool" >/dev/null || exit 1
+  done
+fi
+for bin in "${BROWSER_PATH:-}" /usr/bin/chromium /usr/bin/chromium-browser /usr/bin/google-chrome; do
+  case "${bin##*/}" in headless[-_]shell|chrome[-_]headless[-_]shell) continue ;; esac
+  if [ -f "$bin" ] && [ -x "$bin" ]; then exit 0; fi
+done
+exit 1
+CHECK_BROWSER
+then
+  echo 'AI 浏览器依赖检查未通过。工作台将继续安装。请检查 BROWSER_PATH 和完整版 Chromium，无屏设备还需安装 xvfb 和 xauth。' >&2
+fi
 previous="$(readlink "$prefix/current" || true)"
 if [[ -f $unit ]]; then cp -p "$unit" "$release/previous.service"; fi
 getent group rk-agent-update >/dev/null || groupadd --system rk-agent-update
@@ -89,6 +108,8 @@ Environment=EXECUTION_TMP=/run/pa-scratch
 MemoryHigh=1800M
 MemoryMax=2400M
 TasksMax=480
+# Let the workspace flush its Chromium profile before systemd reaps remaining children.
+KillMode=mixed
 Restart=on-failure
 RestartSec=5
 UMask=0077

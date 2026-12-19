@@ -29,7 +29,7 @@ web="$units/nuwa-device.service.d/personal-workspace.conf"
 app="$units/rk-personal-agent.service.d/hotspot.conf"
 sock="$units/rk-pa-hotspot.socket"
 unit="$units/rk-pa-hotspot@.service"
-files=("$ap" "$web" "$app" "$sock" "$unit" "$prefix/hotspot/rename.py" "$etc/portal/"{web.py,index.html,box.js,access.css})
+files=("$ap" "$web" "$app" "$sock" "$unit" "$prefix/hotspot/rename.py" "$etc/portal/"{web.py,index.html,box.js,access.css,lamp.png})
 for f in "${files[@]}"; do
   if [[ -f $f ]]; then cp -p --parents "$f" "$backup"; fi
 done
@@ -55,7 +55,7 @@ if [[ ! -e $etc/hotspot/ssid ]]; then
   changed_ap=1
 fi
 chmod 644 "$etc/hotspot/ssid"
-install -m644 portal/{web.py,index.html,box.js,access.css} "$etc/portal/"
+install -m644 portal/{web.py,index.html,box.js,access.css,lamp.png} "$etc/portal/"
 install -m644 hotspot/rename.py "$prefix/hotspot/"
 cat > "$ap" <<'UNIT'
 [Service]
@@ -120,8 +120,11 @@ if (( changed_ap )); then
 fi
 systemctl restart nuwa-device.service
 ready() {
+  # install.sh switches the current release only after this service is ready.
+  local css=portal/access.css
+  if [[ -f $prefix/current/portal/access.css ]]; then css=$prefix/current/portal/access.css; fi
   for _ in {1..12}; do
-    if curl --max-time 2 --noproxy '*' -fsS --cacert /etc/nuwa-device/cert.pem https://192.168.4.1/access.css 2>/dev/null | cmp -s - portal/access.css; then return 0; fi
+    if curl --max-time 2 --noproxy '*' -fsS --cacert /etc/nuwa-device/cert.pem https://192.168.4.1/access.css 2>/dev/null | cmp -s - "$css"; then return 0; fi
     sleep 1
   done
   return 1

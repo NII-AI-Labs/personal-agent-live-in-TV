@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="far" x2="0" y2="1"><stop stop-color="#555198"/><stop offset=".55" stop-color="#262b61"/></linearGradient>
+    <linearGradient id="town" x2=".09" y2="1"><stop stop-color="#282c65"/><stop offset=".8" stop-color="#141f49"/></linearGradient>
+    <linearGradient id="dune" x2=".1" y2="1"><stop stop-color="#1d285a"/><stop offset="1" stop-color="#0e1833"/></linearGradient>
+    <linearGradient id="near" x2="0" y2="1"><stop stop-color="#101a3b"/><stop offset="1" stop-color="#080e25"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#ffba78" stop-opacity=".69"/><stop offset=".4" stop-color="#f0857a" stop-opacity=".38"/><stop offset="1" stop-color="#a360a0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="window"><stop stop-color="#fff3c5"/><stop offset="1" stop-color="#ef9465"/></radialGradient>
+    <path id="roof" fill="url(#town)" d="M-48 95V53C-77 20-14 15 0-14C13 14 77 20 48 53V95Z"/>
+    <g id="dome">
+      <use href="#roof"/>
+      <path d="M-49 51C-66 24-19 16-1-11Q-34 17-33 51Z" fill="#404080"/>
+      <path d="M-47 53H46M0-11V-34" stroke="#423e79" stroke-width="3"/>
+      <circle cy="-24" r="3.5" fill="#54487f"/>
+      <path d="M-28 78v-9q4-12 8 0v9Zm24 0v-9q4-12 8 0v9Zm24 0v-9q4-12 8 0v9Z" fill="url(#window)"/>
+    </g>
+    <g id="tower">
+      <path fill="#262859" d="M-9 152L-7 55L-14 42H-8V25Q-14 18 0 0Q14 18 8 25V42H14L7 55L9 152Z"/>
+      <path fill="#434482" d="M-9 130L-7 55L-14 42H-8V25Q-14 18 0 0Q-5 13-2 25V42H-9L-3 55V130Z"/>
+      <path d="M0 1v-13" stroke="#343567" stroke-width="2"/>
+      <path d="M-3 39v-8q3-7 6 0v8Z" fill="#ffca8e"/>
+    </g>
+    <g id="palm" fill="#0a112a">
+      <path d="M-7 150Q13 64 0 0Q19 60 9 150Z"/>
+      <path d="M0 2C-29-38-76-8-87 21Q-60 4-50 5L-47-2L-46 4L-35 1L-30-6L-30 1Q-14-2 0 2
+        M0 1Q-53-22-66 62L-51 40L-50 29L-48 36Q-30 9 0 1
+        M0 2Q-40 18-26 66L-21 45L-25 35L-19 40Q-18 23 0 2
+        M0 1Q24-46 83-5L62-8L51-15L55-8L31-9L24-11L25-7Z
+        M0 1Q53-22 73 41L57 29L52 17L51 25L26 11L22 6L21 10Z
+        M0 1Q43 5 32 50L17 25L17 16L14 20Z
+        M0 1Q-7-51-58-39L-42-31L-27-32L-32-27Z
+        M0 0Q8-53 47-51L22-30L14-28L16-22Z"/>
+    </g>
+  </defs>
+  <ellipse cx="1307" cy="203" rx="528" ry="245" fill="url(#sun)"/>
+  <ellipse cx="106" cy="200" rx="497" ry="180" fill="url(#sun)" opacity=".6"/>
+  <path fill="url(#far)" d="M0 107Q125 151 237 130T448 166T703 200Q1024 219 1136 180T1339 180T1600 115V420H0Z"/>
+  <g fill="url(#town)">
+    <path d="M1125 226V179H1153V167H1218V142H1240V166H1280V119H1360V161H1391V155H1447V183H1504V239Z"/>
+    <use href="#tower" transform="translate(1175 107) scale(.62)"/>
+    <use href="#tower" transform="translate(1246 53) scale(.97)"/>
+    <use href="#tower" transform="translate(1380 76) scale(.87)"/>
+    <use href="#tower" transform="translate(1443 104) scale(.82)"/>
+    <use href="#dome" transform="translate(1209 135) scale(.56)"/>
+    <use href="#dome" transform="translate(1320 77) scale(1.02)"/>
+    <use href="#dome" transform="translate(1267 132) scale(.7)"/>
+    <use href="#dome" transform="translate(1415 133) scale(.58)"/>
+    <use href="#dome" transform="translate(1363 148) scale(.67)"/>
+    <use href="#dome" transform="translate(1481 162) scale(.48)"/>
+    <use href="#dome" transform="translate(1140 164) scale(.5)"/>
+    <use href="#tower" transform="translate(310 111) scale(.63)"/>
+    <use href="#tower" transform="translate(226 126) scale(.58)"/>
+    <use href="#dome" transform="translate(266 118) scale(.79)"/>
+    <use href="#dome" transform="translate(333 158) scale(.53)"/>
+    <path d="M0 199Q207 137 451 192T998 205Q1254 163 1600 181V420H0Z"/>
+  </g>
+  <path d="M0 147Q280 203 515 250T1135 219T1600 142V420H0Z" fill="url(#dune)"/>
+  <path d="M0 237Q293 177 546 264T1138 275Q1389 187 1600 229V420H0Z" fill="#131e43"/>
+  <path d="M0 221Q129 213 338 269T753 319Q1086 299 1283 259T1600 202V420H0Z" fill="url(#near)"/>
+  <path d="M0 320Q388 274 654 354Q999 294 1178 311Q1399 333 1600 252V420H0Z" fill="#080f27"/>
+  <use href="#palm" transform="translate(114 96) scale(1.3) rotate(15)"/>
+  <use href="#palm" transform="translate(174 155) scale(-.91 .91) rotate(7)"/>
+  <use href="#palm" transform="translate(49 203) scale(.6)"/>
+  <use href="#palm" transform="translate(1534 177) scale(-1 1) rotate(14)"/>
+  <use href="#palm" transform="translate(1490 202) scale(.72) rotate(12)"/>
+  <path d="M0 216Q256 302 551 331T1062 357Q1444 316 1600 235V420H0Z" fill="#0a112a"/>
+</svg>

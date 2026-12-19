@@ -5,7 +5,7 @@ const show = (id, value = true) => { $(id).hidden = !value }
 const text = (id, value) => { $(id).textContent = value }
 let noticeTimer, pollTimer, scanTimer, net, unlocked = false, first = true, lastSaved
 let hotspotName, viaHotspot = location.hostname === '192.168.4.1'
-let renaming = false, pendingName, lastLinks
+let renaming = false, pendingName, lastLinks, lastRemote, refreshId = 0
 let networks = []
 function notify(message) {
   clearTimeout(noticeTimer)
@@ -29,6 +29,8 @@ function lock() {
   $('hotspot').open = false
   pendingName = ''
   show('renameStatus', false)
+  ++refreshId
+  renderRemote(null)
   show('workspace', false)
   $('workspace-links').replaceChildren()
   lastSaved = undefined
@@ -139,8 +141,7 @@ async function copyAddress(url, button) {
   setTimeout(() => { button.textContent = '复制地址' }, 2400)
 }
 
-function addressCard([label, addr, port]) {
-  const url = 'http://' + addr + ':' + port + '/'
+function addressCard([label, url, note]) {
   const row = document.createElement('div')
   row.className = 'workspace-address'
   const details = document.createElement('div')
@@ -148,19 +149,75 @@ function addressCard([label, addr, port]) {
   title.textContent = label
   const link = document.createElement('a')
   link.href = url
+  link.rel = 'noreferrer noopener'
   link.textContent = url
   const copy = document.createElement('button')
   copy.className = 'link'
   copy.type = 'button'
   copy.textContent = '复制地址'
   copy.onclick = () => copyAddress(url, copy)
-  details.append(title, link, copy)
+  details.append(title)
+  if (note) {
+    const tag = document.createElement('span')
+    tag.className = 'address-note'
+    tag.textContent = note
+    details.append(tag)
+  }
+  details.append(link, copy)
   const code = document.createElement('canvas')
   code.setAttribute('role', 'img')
   code.setAttribute('aria-label', label + ' 工作台地址二维码')
-  QRCode.toCanvas(code, url, { width: 132, margin: 4 }).catch(() => { code.hidden = true })
+  QRCode.toCanvas(code, url, { width: note ? 256 : 132, margin: 4 }).catch(() => { code.hidden = true })
   row.append(details, code)
   return row
+}
+
+// Use only the current, authenticated snapshot. The fixed link is useful even
+// while the tunnel is reconnecting. A previous temporary address is never reused.
+function portalAddress(value, fixed) {
+  if (typeof value !== 'string' || !value.startsWith('https://')) return
+  try {
+    const url = new URL(value)
+    if (url.username || url.password || url.search) return
+    if (fixed) {
+      if (/^#[a-zA-Z0-9_-]{21}[AQgw]$/.test(url.hash) && value === url.origin + '/go/' + url.hash) return value
+    } else if (value === url.origin || value === url.origin + '/') return value
+  } catch {}
+}
+
+function renderRemote(remote) {
+  const state = remote?.state
+  const known = ['disabled', 'connecting', 'online', 'error'].includes(state)
+  const entry = remote?.entry
+  const fixed = known && ['waiting','syncing','online','error'].includes(entry?.state)
+    ? portalAddress(entry.url, true) : undefined
+  const direct = state === 'online' && portalAddress(remote.url, false)
+  const links = []
+  if (fixed) {
+    const note = !direct ? '可先收藏' : entry.state === 'online' ? '推荐收藏'
+      : entry.state === 'error' ? '同步失败' : '同步中'
+    links.push(['NII 固定入口', fixed, note])
+  }
+  if (direct) links.push(['cpolar 地址', direct, '可能变化'])
+  const key = JSON.stringify(links)
+  if (key !== lastRemote) {
+    $('remote-links').replaceChildren(...links.map(addressCard))
+    lastRemote = key
+  }
+  show('remote', known)
+  show('remote-guide', Boolean(viaHotspot && links.length))
+  if (!known) return
+  const badgeText = direct ? '已连接' : state === 'disabled' ? '已关闭'
+    : state === 'error' ? '连接失败' : '连接中'
+  badge('remote-badge', Boolean(direct), badgeText)
+  let hint
+  if (state === 'disabled') hint = '在局域网工作台的「设置 → 远程访问」中重新开启隧道。'
+  else if (state === 'error') hint = '隧道暂时不可用，请到局域网工作台的「设置 → 远程访问」检查连接。'
+  else if (!direct) hint = '正在等待隧道连接，连上后将自动显示最新地址。'
+  else if (!fixed) hint = '点击或扫码打开工作台。地址变化后，可回到本页查看。'
+  else if (entry.state !== 'online') hint = '固定入口暂未同步，请先使用当前 cpolar 地址。'
+  else hint = '可将 NII 神灯页添加到桌面，换址后仍可使用。'
+  text('remote-help', hint)
 }
 
 function validIP(addr) {
@@ -173,9 +230,7 @@ function renderWorkspace(workspace) {
   const interfaces = [[net?.ssid ? 'Wi-Fi · ' + net.ssid : 'Wi-Fi', net?.ip], ['有线网络', net?.wired]]
     .filter(([, addr]) => validIP(addr))
   const connected = interfaces.length > 0
-  const addresses = interfaces
-    .filter(([, addr]) => workspace?.host === '0.0.0.0' || workspace?.host === addr)
-    .map(([label, addr]) => [label, addr, workspace.port])
+  const addresses = interfaces.filter(([, addr]) => workspace?.host === '0.0.0.0' || workspace?.host === addr)
   const wifi = net?.ssid && addresses.some(([, addr]) => addr === net.ip)
   const instruction = wifi
     ? '先复制 Wi-Fi 地址，再切换到 Wi-Fi「' + net.ssid + '」，粘贴到浏览器打开。'
@@ -184,16 +239,17 @@ function renderWorkspace(workspace) {
   text('summary', !net ? '网络服务启动中' : joined ? 'Wi-Fi 配网成功' : connected ? '盒子已联网' : '请先连接 Wi-Fi')
   show('workspace', connected)
   show('workspace-guide', addresses.length > 0)
-  text('workspace-title', joined ? '配网成功 · 打开助理工作台' : '助理工作台地址')
+  text('workspace-title', joined ? '配网成功 · 打开助理工作台' : '局域网访问')
   text('workspace-help', !addresses.length
     ? (workspace ? '工作台尚未监听当前家庭网络，请检查盒子的局域网设置。' : '正在等待工作台启动，地址会自动显示。')
     : viaHotspot
       ? instruction
       : '请连接对应的家庭网络，点击地址或扫码打开工作台。')
   // A status poll must not replace the focused link, copy feedback or QR canvas.
-  const key = JSON.stringify(addresses)
+  const links = addresses.map(([label, addr]) => [label, 'http://' + addr + ':' + workspace.port + '/'])
+  const key = JSON.stringify(links)
   if (key !== lastLinks) {
-    $('workspace-links').replaceChildren(...addresses.map(addressCard))
+    $('workspace-links').replaceChildren(...links.map(addressCard))
     lastLinks = key
   }
   return connected
@@ -219,12 +275,13 @@ function renderHotspot(value) {
   }
 }
 
-function render({host, network, workspace, hotspotName, viaHotspot: viaAP}) {
+function render({host, network, workspace, remote, hotspotName, viaHotspot: viaAP}) {
   const hadAddress = !$('workspace').hidden
   net = network
   viaHotspot = viaAP
   text('host', host)
   const connected = renderWorkspace(workspace)
+  renderRemote(remote)
   badge('netbadge', connected, connected ? '已连接' : '未连接')
   text('wired', net?.wired || '未连接')
   const band = !net?.frequency ? '' : net.frequency < 3000 ? ' · 2.4 GHz' : ' · 5 GHz'
@@ -246,15 +303,20 @@ function render({host, network, workspace, hotspotName, viaHotspot: viaAP}) {
 async function refresh() {
   clearTimeout(pollTimer)
   if (!unlocked || renaming) return
+  const current = ++refreshId
   try {
     const data = await api('status')
-    if (unlocked && !renaming) render(data)
+    if (unlocked && !renaming && current === refreshId) render(data)
   } catch (err) {
+    if (current !== refreshId) return
+    renderRemote(null)
     if (unlocked) text('summary', '已断开，正在重新连接…')
     if (!renaming && !pendingName) notify(err.message)
   } finally {
-    clearTimeout(pollTimer)
-    if (unlocked && !renaming) pollTimer = setTimeout(refresh, net?.result === 'connecting' ? 2200 : 7000)
+    if (unlocked && !renaming && current === refreshId) {
+      clearTimeout(pollTimer)
+      pollTimer = setTimeout(refresh, net?.result === 'connecting' ? 2200 : 7000)
+    }
   }
 }
 async function enter() {

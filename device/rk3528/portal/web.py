@@ -5,6 +5,7 @@ import hmac
 import ipaddress
 import json
 from pathlib import Path
+import re
 import secrets
 import ssl
 import unicodedata
@@ -14,6 +15,8 @@ from aiohttp import web
 
 CONFIG = Path('/etc/nuwa-device')
 PUBLIC = Path(__file__).parent / 'public'
+INSTALLED_PORTAL = Path('/etc/rk-personal-agent/portal')
+APP_PORTAL = Path('/opt/rk-personal-agent/current/portal')
 NAME = (CONFIG / 'name').read_text().strip()
 HOST = NAME.lower() + '.local'
 SSID_FILE = Path('/etc/rk-personal-agent/hotspot/ssid')
@@ -71,6 +74,13 @@ async def call(target, action, **data):
 
 
 LISTENER = Path('/run/rk-pa-workspace/listener.json')
+PORTAL_SOCKET = '/run/rk-pa-workspace/portal.sock'
+PORTAL_TIMEOUT = 1
+LABEL = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+TUNNEL_URL = re.compile(r'https://(?:' + LABEL + r'\.)+[a-z]{2,63}')
+ENTRY_URL = re.compile(
+    r'https://((?:' + LABEL + r'\.)*' + LABEL + r'|\[[a-f0-9:.]+\])'
+    r'(?::([1-9][0-9]{0,4}))?/go/#[A-Za-z0-9_-]{21}[AQgw]')
 
 
 def workspace_listener():
@@ -84,9 +94,66 @@ def workspace_listener():
     return None
 
 
+def valid_entry(url):
+    # The registry may be self-hosted, including on a non-default HTTPS port.
+    match = ENTRY_URL.fullmatch(url)
+    if not match:
+        return False
+    host, port = match.groups()
+    if len(host) > 253 or (port and int(port) > 65535):
+        return False
+    if host.startswith('['):
+        try:
+            ipaddress.IPv6Address(host[1:-1])
+        except ValueError:
+            return False
+    return True
+
+
+async def read_remote():
+    reader, writer = await asyncio.open_unix_connection(PORTAL_SOCKET, limit=1024)
+    try:
+        line = await reader.readline()
+    finally:
+        writer.close()
+        await writer.wait_closed()
+    if not line.endswith(b'\n'):
+        return None
+    data = json.loads(line.decode('utf-8'))
+    if not isinstance(data, dict) or not isinstance(data.get('entry'), dict):
+        return None
+
+    # Only these four fields cross into the management page. Never reuse a
+    # direct URL after disconnect, but keep the fixed bookmark if enabled.
+    state, url = data.get('state'), data.get('url')
+    fixed, link = data['entry'].get('state'), data['entry'].get('url')
+    if (state not in ('disabled', 'connecting', 'online', 'error')
+            or fixed not in ('disabled', 'waiting', 'syncing', 'online', 'error')
+            or not isinstance(url, str) or not isinstance(link, str)):
+        return None
+    if state != 'online':
+        url = ''
+    elif len(url) > 261 or not TUNNEL_URL.fullmatch(url):
+        state, url = 'error', ''
+    if fixed == 'disabled':
+        link = ''
+    elif link and not valid_entry(link):
+        fixed, link = 'error', ''
+    return dict(state=state, url=url, entry=dict(state=fixed, url=link))
+
+
+async def remote_status():
+    # A missing or stalled workspace must not block Wi-Fi setup.
+    try:
+        return await asyncio.wait_for(read_remote(), PORTAL_TIMEOUT)
+    except (OSError, asyncio.TimeoutError, ValueError, RecursionError):
+        return None
+
+
 async def status(request):
-    net = await call('network', 'status')
+    net, remote = await asyncio.gather(call('network', 'status'), remote_status())
     return dict(name=NAME, host=HOST, hotspotName=hotspot_name(), workspace=workspace_listener(),
+                remote=remote,
                 viaHotspot=request.transport.get_extra_info('sockname')[0] == '192.168.4.1',
                 network=net if isinstance(net, dict) and 'error' not in net else None)
 
@@ -195,15 +262,27 @@ async def local(request, handler):
 
 
 async def static(request):
-    if request.match_info.get('asset') == 'access.css':
-        return web.FileResponse('/etc/rk-personal-agent/portal/access.css')
-    return web.FileResponse(PUBLIC / request.match_info.get('asset', 'index.html'))
+    asset = request.match_info.get('asset', 'index.html')
+    if asset in ('index.html', 'box.js', 'access.css', 'lamp.png'):
+        # Follow the signed app release across upgrades and rollbacks. Older
+        # releases use the portal installed alongside the firmware service.
+        path = APP_PORTAL / asset
+        try:
+            if path.is_file():
+                return web.FileResponse(path)
+        except OSError:
+            pass
+        if asset in ('access.css', 'lamp.png'):
+            return web.FileResponse(INSTALLED_PORTAL / asset)
+    elif asset not in ('box.css', 'logo.png'):
+        raise web.HTTPNotFound()
+    return web.FileResponse(PUBLIC / asset)
 
 
 async def main():
     app = web.Application(middlewares=[local], client_max_size=4096)
     app.router.add_get('/', static)
-    app.router.add_get(r'/{asset:box\.js|box\.css|access\.css|logo\.png}', static)
+    app.router.add_get(r'/{asset:index\.html|box\.js|box\.css|access\.css|lamp\.png|logo\.png}', static)
     app.router.add_post('/api/{action}', api)
     tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     tls.minimum_version = ssl.TLSVersion.TLSv1_2

@@ -1,0 +1,33 @@
+[Unit]
+Description=NII private device bookmark directory
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=nii-entry
+StateDirectoryMode=0700
+Environment=NII_STATE=/var/lib/nii-entry
+Environment=NII_PORT=18463
+ExecStart=/usr/bin/python3 -I -B /opt/nii-entry/current/registry.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+MemoryMax=192M
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target

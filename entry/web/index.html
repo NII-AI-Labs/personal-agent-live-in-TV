@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="theme-color" content="#080f29" />
+    <meta name="apple-mobile-web-app-title" content="阿拉丁神灯" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>阿拉丁神灯</title>
+    <link rel="manifest" href="/go/app.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/go/lamp.png" />
+    <link rel="apple-touch-icon" href="/go/lamp.png" />
+    <link rel="stylesheet" href="/go/entry.css" />
+    <link rel="preload" as="image" href="/go/lamp.svg" fetchpriority="high" />
+    <script src="/go/entry.js" defer fetchpriority="high"></script>
+  </head>
+  <body>
+    <div class="night" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="moon"></div>
+      <div class="horizon"></div>
+    </div>
+    <header><img src="/go/mark.svg" alt="NII" width="43" height="22" />AI Labs</header>
+    <main>
+      <section aria-labelledby="title" data-state="starting" data-launch>
+        <h1 id="title">阿拉丁神灯</h1>
+        <p class="tagline">你的私人 AI 助理</p>
+        <div class="scene" aria-hidden="true">
+          <div class="halo"></div>
+          <svg class="orbit" width="0" height="0" viewBox="0 0 440 284" fill="none" aria-hidden="true">
+            <g stroke="currentColor">
+              <path opacity=".32" d="M59 127A166 166 0 0 1 381 127" />
+              <path
+                opacity=".46"
+                d="M43 127A182 182 0 0 1 397 127"
+                stroke-linecap="round"
+                stroke-dasharray="1 10"
+              />
+              <path opacity=".38" d="M95 249A169 169 0 0 0 345 249" />
+            </g>
+            <g fill="currentColor">
+              <path d="M220 -11Q222 0 231 1Q222 3 220 14Q218 3 209 1Q218 0 220 -11" />
+              <circle cx="159" cy="12" r="2" />
+              <circle cx="281" cy="12" r="2" />
+              <circle cx="95" cy="249" r="2" />
+              <circle cx="345" cy="249" r="2" />
+            </g>
+          </svg>
+          <div class="float">
+            <div class="lamp">
+              <img
+                src="/go/lamp.svg"
+                alt=""
+                draggable="false"
+                width="440"
+                height="284"
+                fetchpriority="high"
+              />
+              <div class="glint"></div>
+            </div>
+            <svg class="magic" viewBox="0 0 440 284" fill="none">
+              <path pathLength="1" d="M43 126C-13 79 202 135 128 77S216 14 203 42" />
+              <path pathLength="1" d="M43 126C8 91 188 118 113 65S245 6 243 50" />
+              <path pathLength="1" d="M43 126C-8 80 196 123 120 71S205 7 222 34" />
+            </svg>
+            <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i
+            ><i class="star"></i>
+          </div>
+          <div class="wishes"></div>
+          <span id="rub" hidden></span>
+          <span class="spark"></span>
+          <span class="spark"></span>
+          <span class="spark"></span>
+        </div>
+        <div id="gesture" hidden>
+          <svg
+            class="sweep"
+            viewBox="0 0 138 28"
+            width="138"
+            height="28"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M44 14H7l4-4m-4 4 4 4M94 14h37l-4-4m4 4-4 4" opacity=".65" />
+            <path
+              class="finger"
+              stroke-width="1.5"
+              d="M64 15V5a2 2 0 0 1 4 0v7-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3c0 5-3 8-6 8h-6c-2 0-4-1-5-3l-5-7c-1-2 1-4 3-2l3 3"
+            />
+          </svg>
+          <span id="cue">左右轻擦灯身</span>
+        </div>
+        <div class="response" role="status" aria-live="polite" aria-atomic="true" hidden>
+          <h2 id="status"></h2>
+          <p id="message"></p>
+        </div>
+        <button class="secondary" id="cancel" type="button" hidden>取消连接</button>
+        <button class="action" id="open" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path
+              d="M9.7 3.5C11 10.4 12.3 11.7 19 13c-6.7 1.3-8 2.6-9.3 9.5C8.4 15.6 7 14.3.4 13c6.6-1.3 8-2.6 9.3-9.5ZM18 0c.8 4.1 1.7 5 5.8 5.8C19.7 6.6 18.8 7.5 18 11.6 17.2 7.5 16.3 6.6 12.2 5.8 16.3 5 17.2 4.1 18 0Z"
+            />
+          </svg>
+          擦一擦，打开阿拉丁神灯
+        </button>
+        <button class="action" id="direct" type="button" hidden>直接打开工作台</button>
+        <button class="action" id="retry" type="button" hidden>重新连接</button>
+        <button class="action" id="bind" type="button" aria-haspopup="dialog" aria-controls="binding" hidden>
+          粘贴固定入口
+        </button>
+        <button
+          class="secondary"
+          id="guide"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="instructions"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M12 8v8m-4-4h8" />
+          </svg>
+          安装到桌面
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+        <button
+          class="secondary"
+          id="manage"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="binding"
+          hidden
+        >
+          管理固定入口
+        </button>
+        <p id="notice" role="status" hidden></p>
+        <noscript><p>请在支持 JavaScript 的浏览器中打开完整链接。</p></noscript>
+      </section>
+    </main>
+    <footer>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z" />
+        <path d="m9 12 2 2 4-5" />
+      </svg>
+      仅在自己的工作台输入设备访问码
+    </footer>
+    <dialog id="instructions" aria-labelledby="guide-title">
+      <button id="close" class="close" type="button" aria-label="关闭" autofocus>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </svg>
+      </button>
+      <img src="/go/lamp.png" alt="" width="54" height="54" />
+      <h2 id="guide-title">把神灯放到桌面</h2>
+      <p>安装后，轻点桌面上的神灯就能找到这台盒子。工作台临时地址变了也能用。</p>
+      <button id="install" class="action" type="button" hidden>安装阿拉丁神灯</button>
+      <p id="install-status" role="status" hidden></p>
+      <div class="devices">
+        <details id="ios" name="device">
+          <summary>iPhone / iPad · Safari</summary>
+          <ol>
+            <li>
+              用 Safari 打开本页，轻点「分享」<svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                aria-hidden="true"
+              >
+                <path d="M7 9H4v12h16V9h-3M12 15V2m-4 4 4-4 4 4" /></svg
+              >。有些版本需先点「更多」。
+            </li>
+            <li>选择「添加到主屏幕」。如果看到「作为网页 App 打开」，请保持开启，再点「添加」。</li>
+            <li>建议先复制下方的固定入口，首次打开时如有提示，粘贴一次即可。</li>
+          </ol>
+        </details>
+        <details id="android" name="device">
+          <summary>安卓手机 · Chrome</summary>
+          <ol>
+            <li>在 Chrome 中打开本页，点右上角「⋮」。</li>
+            <li>选择「添加到主屏幕」或「安装应用」，按提示确认安装。</li>
+            <li>小米手机若未出现图标，请在 Chrome 的应用权限中允许「创建桌面快捷方式」，然后重试。</li>
+          </ol>
+        </details>
+        <details id="desktop" name="device">
+          <summary>电脑浏览器</summary>
+          <ol>
+            <li>
+              在 Chrome 或 Edge 地址栏右侧点安装图标，按提示安装到桌面。也可以在浏览器菜单中选择「安装」。
+            </li>
+            <li>在 Mac 的 Safari 中选择「文件」→「添加到程序坞」。</li>
+          </ol>
+        </details>
+      </div>
+      <p class="hint">在微信等应用内，请复制固定入口到系统浏览器打开。仅在自己的设备上安装。</p>
+      <button id="copy" class="outline" type="button" aria-live="polite">复制固定入口</button>
+    </dialog>
+    <dialog id="binding" aria-labelledby="binding-title">
+      <button class="close" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </svg>
+      </button>
+      <img src="/go/lamp.png" alt="" width="54" height="54" />
+      <h2 id="binding-title">连接我的神灯</h2>
+      <div id="binding-form">
+        <p id="binding-note">在盒子的「设置 → 远程访问」中复制 NII 固定入口，保留 # 和后面的内容。</p>
+        <textarea
+          id="link"
+          rows="3"
+          inputmode="url"
+          autocapitalize="off"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="NII 固定入口"
+          aria-describedby="binding-note"
+        ></textarea>
+        <p id="invalid" role="alert" hidden></p>
+        <p class="hint">仅在本机记住设备标识。请勿粘贴访问码或临时地址。</p>
+        <button id="save" class="action" type="button">保存并使用</button>
+        <button id="forget" class="outline" type="button" hidden>忘记本机入口</button>
+        <button type="button" id="launch-tools" hidden>启动诊断</button>
+      </div>
+      <div id="launch-panel" hidden>
+        <p id="launch-info">
+          用于排查桌面启动白屏。开启后仅在本机记录时间和启动阶段，24
+          小时后自动停止。不记录网址、访问码或对话，不上传。
+        </p>
+        <p id="launch-state" role="status"></p>
+        <pre id="launch-report" tabindex="0" aria-label="本机启动记录" hidden></pre>
+        <button type="button" class="action" id="launch-copy" hidden>复制记录</button>
+        <button type="button" class="outline" id="launch-toggle">开启启动诊断</button>
+        <button type="button" id="launch-back">返回入口设置</button>
+      </div>
+    </dialog>
+  </body>
+</html>

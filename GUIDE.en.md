@@ -10,7 +10,7 @@ If Aladdin came preinstalled, have your phone, the setup card that came with the
 
 [1 Hotspot](#wifi) · [2 Home Wi-Fi](#network) · [3 Unlock](#unlock) · [4 Model](#model) · [5 WeChat](#wechat) · [6 Remote access](#remote) · [7 Install the app](#install) · [Troubleshooting](#help)
 
-> **Check your version.** The screenshots show preinstalled version `rc.44`. The addresses and QR codes are examples. Use the ones on your own screen. If your phone’s bottom bar says Tools (工具), tap it wherever this guide says More (更多). The GitHub package `rc.10` uses a separate remote password and does not support the permanent NII link or the Aladdin web app. To check your version, open Settings → Device (设置 → 设备) on your home network.
+> **Check your version.** The screenshots show preinstalled version `rc.44`. The addresses and QR codes are examples. Use the ones on your own screen. If your phone’s bottom bar says Tools (工具), tap it wherever this guide says More (更多). The older `rc.10` uses a separate remote password. Upgrade to `rc.58` to use the permanent NII link and install the Aladdin web app. To check your version, open Settings → Device (设置 → 设备) on your home network.
 
 <a id="wifi"></a>
 
@@ -92,7 +92,7 @@ If Aladdin came preinstalled, have your phone, the setup card that came with the
 
 <p align="center"><a href="docs/guide/wechat.png"><img src="docs/guide/wechat.png" width="288" alt="Select WeChat in the Add channel dialog in Channel management"></a></p>
 
-Newer versions support one channel per box. The assistant also sends workspace replies, reminders and task review results to this private chat. If the assistant needs more information, reply with text or an option number to continue the same task. Sign-ins, QR scans and approvals still require your attention in the workspace. Only finished files explicitly linked in the assistant’s final reply are sent as attachments.
+Newer versions support one channel per box. The assistant also sends workspace replies, reminders and task review results to this private chat. If the assistant needs more information, reply with text or an option number to continue the same task. Sign-ins, QR scans and approvals still require your attention in the workspace. When a report page is available, you receive a short summary followed by an HTML file. Save the file and open it in a browser. Other attachments are limited to files explicitly linked in the assistant’s reply.
 
 > **If you see Add your first channel (添加第一个频道) or Bind to (绑定执行体)**, select WeChat (微信), set Bind to (绑定执行体) to Assistant (助理) and check Automatically reply with task results (自动回复任务结果). Scan the code, confirm and save. Version `rc.10` primarily replies to the current private message. It may not forward workspace messages or later task reviews. If you have multiple connections after an upgrade, remove the extras and enable the one you want to keep.
 

@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.10"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
+  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.58"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
   <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="84" alt="Install guide"></a>
   <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="Buy a TV box with Aladdin preinstalled"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
-  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.10/aladdin-install.sh">China mirror</a>
+  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-install.sh">China mirror</a>
 </p>
 
 <p align="center">
@@ -35,26 +35,34 @@ Start on your phone and close the tab. Your RK3528 TV box keeps working. Open th
 <p align="center">
   <img width="31%" alt="Assistant organizing a camping trip" src="docs/followup.png">
   <img width="31%" alt="Tasks with search and status filters" src="docs/tasks.png">
-  <img width="31%" alt="Tools and settings" src="docs/tools.png">
+  <img width="31%" alt="Task conversation with a preview card and downloadable checklist" src="docs/tools.png">
 </p>
 
 ### Assistant · Follow up over time
 
 > Sort our camping gear into shelter, cooking and warm clothing. Once we pick a date, remind me to buy groceries.
 
-See what needs your reply and what’s scheduled. Ask for a packing spreadsheet in the conversation, open the linked task, and choose which preferences to keep in long-term memory.
+See what needs your reply and what’s scheduled. Ask for a packing spreadsheet in the conversation, open the linked task, and choose which preferences to keep in long-term memory. Give the assistant a name in chat or change it in Assistant settings.
+
+Try “Send me a US market recap every morning at 8” or “Watch flights from Shanghai to Haikou for next Friday and let me know when fares drop.” The assistant explains when it will check and when it will notify you. When the assistant delivers a report, you can open the preview right below its summary. If you connect a chat channel, you also receive the report as an HTML file. Other attachments are limited to files linked in the reply.
+
+Open More → Schedules to check the next run, change the frequency or pause. The box uses its own time zone and keeps working after you close the page. Each check may incur model fees.
 
 ### Tasks · Start work directly
 
 > Plan a leisurely half-day ride along the west shore of Erhai Lake. Pick three stops, leave time for coffee and give me a checklist I can use offline.
 
-Open Tasks and tap New task to get started. Tasks can browse the web, search your knowledge base, run Python and Bash, and create documents, spreadsheets and presentations. Search by title or filter by status to pick up where you left off.
+On your phone, open Tasks and type a request. Tap the lamp for more examples, then tap an example to get a draft you can edit before sending. On desktop, you can also use the new task form. Tasks can browse the web, search your knowledge base, run Python and Bash, and create documents, spreadsheets and presentations. Search by title or filter by status to pick up where you left off.
 
-### Tools · Manage your workspace
+### Manage your workspace
 
-Find scheduled tasks, the knowledge base, channels, resources, the AI browser and settings in Tools. Click, scroll or type in the browser at any time. If a site needs you to sign in, the assistant will ask in the conversation.
+Assistant and task conversations open with the latest 30 messages. Scroll up to read earlier messages or down the task list to load more tasks. Search covers all task and result titles. To free space, save any files you want to keep, then choose Manage in the task list, select tasks and confirm deletion.
 
-The box stores your conversations, files and long-term memory. When you use a model, the workspace sends the content needed for the task to the provider you choose.
+On mobile, tap the top-left menu for task history. The bottom bar switches between Tasks, Assistant and More. Open More for schedules, the knowledge base, channels, resources, the AI browser and settings. Tap the close button at the top right to return to your conversation.
+
+In Resources you can import skills, edit and test connections, and select resources for your next message. Tap the preview card above the conversation to open a result. The card collapses when you type. Click, scroll or type in the browser at any time. If a site needs you to sign in, the assistant will ask in the conversation.
+
+The box stores your conversations, files and long-term memory. Tasks use your configured chat model for visual checks. When a task needs to inspect an image, chart or web page, the workspace sends the relevant image or screenshot to that provider.
 
 ## Hardware budget
 
@@ -80,7 +88,7 @@ The box runs tasks, manages files and hosts the browser. **You supply the API fo
 **Installing the software yourself**
 
 1. **Check your system.** You need compatible ARM64 Linux. Stock Android cannot run the installer. See [device and network requirements](INSTALL.en.md).
-2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.10. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
+2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.58. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
 3. **Connect your model.** [Open the workspace](INSTALL.en.md#open-the-workspace), change the access code and enter your API base URL, model name and key under Settings → Model services. Save and test the connection.
 
 The workspace and assistant engine are **closed source** and free for [personal, noncommercial use](PERSONAL-LICENSE.txt). The device tools, installer and SDK are open source under the [MIT license](LICENSE).
@@ -129,7 +137,11 @@ The network portal requires a hotspot and a network control service supplied by 
 
 ## Data and licensing
 
+The AI browser connects directly from the box. The assistant and each task use their own browser for searches and reading source pages. Open the floating browser preview in the conversation to see and interact with the same tab. Anyone with workspace access, including remote users, and tasks on the box can open sites on the local network. Local and remote access use the same device code. Change the initial code under Settings → Device before enabling remote access. Share it only with people you trust.
+
 Conversations, files and settings live on the box. Your model provider receives the content it needs to process each request. If you enable image generation, transcription, text-to-speech, chat channels, web browsing or cpolar remote access, the corresponding services also receive relevant data. Fees may apply.
+
+The first time you set up cpolar under **Settings → Remote access**, the optional [NII entry](entry/README.md) is selected so you get both a stable bookmark and the current tunnel URL. Uncheck it before connecting to use cpolar alone. Existing installations can enable it manually. No NII account is required. The box registers its public key and current cpolar URL with the directory. Your access code and tunnel token stay off the directory. Bookmark the full link copied from Settings. After cpolar rotates the address, reopen the bookmark and unlock the box. Replace the bookmark if you reset the entry.
 
 The [MIT license](LICENSE) covers the public tools, SDK, examples and developer documentation and permits commercial use. Third-party dependencies retain their own licenses. The [community application](PERSONAL-LICENSE.txt) core source is private. Product names, trademarks, icons, banners and screenshots are outside the tools’ MIT license.
 

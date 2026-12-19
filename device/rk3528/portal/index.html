@@ -6,33 +6,51 @@
   <meta name="theme-color" content="#f5f5fc">
   <title>阿拉丁神灯 · 盒子设置</title>
 
+  <link rel="icon" type="image/png" href="/lamp.png">
+  <link rel="apple-touch-icon" href="/lamp.png">
   <link rel="stylesheet" href="/box.css">
   <link rel="stylesheet" href="/access.css">
   <script src="/box.js" defer></script>
 </head>
 <body>
 <header>
-  <div class="brand"><strong>阿拉丁神灯</strong><span>盒子设置</span></div>
+  <div class="brand">
+    <img src="/lamp.png" width="44" height="44" alt="">
+    <div><strong>阿拉丁神灯</strong><span>盒子设置</span></div>
+  </div>
   <button id="lock" class="link" hidden>锁定管理页</button>
 </header>
 <main>
   <section id="welcome">
-    <h1>连接你的盒子</h1>
+    <div class="welcome-banner">
+      <img src="/lamp.png" width="84" height="84" alt="">
+      <h1>阿拉丁神灯</h1>
+      <p>盒子设置</p>
+    </div>
     <p id="device">正在识别设备…</p>
     <form id="unlock">
       <label for="key">设备管理码</label>
       <div class="field"><input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="查看随盒管理卡" required><button data-show="key" type="button">显示</button></div>
       <button class="primary" type="submit">进入设置</button>
     </form>
-    <p class="small">在盒子本地验证，无需在线激活</p>
+    <p class="small">管理码用于配网，访问码用于解锁工作台。</p>
   </section>
   <div id="home" hidden>
     <div class="overview">
       <div><div id="identity"></div><h1 id="summary">正在读取设备状态…</h1></div>
       <button class="link" id="refresh">刷新状态</button>
     </div>
+    <section id="remote" hidden aria-labelledby="remote-title">
+      <div class="row">
+        <h2 id="remote-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-8 9 0 18M12 3q8 9 0 18"/></svg>公网访问</h2>
+        <span class="pill" id="remote-badge" role="status"></span>
+      </div>
+      <p id="remote-help"></p>
+      <div id="remote-links"></div>
+      <p class="small" id="remote-guide" hidden>先复制地址，再切换到手机流量或其他 Wi-Fi 打开。</p>
+    </section>
     <section id="workspace" hidden aria-labelledby="workspace-title">
-      <h2 id="workspace-title">助理工作台地址</h2>
+      <h2 id="workspace-title">局域网访问</h2>
       <p id="workspace-help"></p>
       <div id="workspace-links"></div>
       <p class="small" id="workspace-guide">已连接对应网络的设备可直接扫码。请用工作台访问码解锁，配网管理码仅用于此页。</p>
@@ -77,7 +95,7 @@
         <details id="known" hidden><summary>已记住的网络</summary><div id="saved"></div></details>
       </section>
     </div>
-    <footer>盒子通电后，可随时连接管理热点，打开 <b>https://192.168.4.1/</b> 查看最新地址。手机提示无法上网时请选择保持连接。<br>设备主机名 <b id="host"></b></footer>
+    <footer>盒子通电后，可随时连接管理热点，打开 <b>https://192.168.4.1/</b> 查看最新地址。手机提示无法上网时请选择保持连接。<br>设备主机名 <b id="host"></b><span class="signature">阿拉丁神灯 · NII AI Labs</span></footer>
   </div>
   <div id="notice" role="alert" hidden></div>
 </main>

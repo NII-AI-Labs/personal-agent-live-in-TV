@@ -1,0 +1,17 @@
+{
+  "id": "/go/",
+  "name": "阿拉丁神灯",
+  "short_name": "阿拉丁神灯",
+  "description": "点亮神灯，连接你自己的私人 AI 助理。",
+  "lang": "zh-CN",
+  "start_url": "/go/",
+  "scope": "/go/",
+  "display": "standalone",
+  "theme_color": "#080f29",
+  "background_color": "#080f29",
+  "icons": [
+    { "src": "/go/lamp.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/go/lamp-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/go/lamp-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

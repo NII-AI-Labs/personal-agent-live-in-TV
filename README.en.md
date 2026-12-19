@@ -21,7 +21,7 @@
 
 <p align="center">
   <strong>Have a preinstalled box? <a href="GUIDE.en.md">Open the illustrated setup guide</a></strong> · <a href="https://nii-ai-labs.com/en/aladdin/guide/">Read on the NII site</a> · <a href="https://nii-ai-labs.com/en/aladdin/guide/aladdin.pdf">Offline PDF</a><br>
-  <a href="GUIDE.en.md#wifi">Connect Wi-Fi</a> · <a href="GUIDE.en.md#model">Connect a model</a> · <a href="GUIDE.en.md#wechat">Use WeChat</a> · <a href="GUIDE.en.md#remote">Set up remote access</a> · <a href="GUIDE.en.md#install">Install the web app</a>
+  <a href="GUIDE.en.md#wifi">First setup</a> · <a href="GUIDE.en.md#channels">Messaging channels</a> · <a href="GUIDE.en.md#remote">Remote workspace and app</a>
 </p>
 
 ![The workspace shows a task list, an illustrated cycling itinerary for Erhai Lake, and a conversation with a downloadable checklist](docs/assistant.png)
@@ -83,7 +83,7 @@ The box runs tasks, manages files and hosts the browser. **You supply the API fo
 
 ## Get started
 
-**Preinstalled box** · Start with the [setup guide](GUIDE.en.md). Steps 1–4 are enough for local use. WeChat works without a public URL.
+**Preinstalled box** · Complete the four steps in the [setup guide](GUIDE.en.md). Away from home, you can [chat through a channel or open the full workspace](GUIDE.en.md#internet).
 
 **Installing the software yourself**
 

@@ -21,7 +21,7 @@
 
 <p align="center">
   <strong>拿到预装盒子了？<a href="GUIDE.md">打开图文开箱手册</a></strong> · <a href="https://nii-ai-labs.com/aladdin/guide/">在 NII 官网阅读</a> · <a href="https://nii-ai-labs.com/aladdin/guide/aladdin.pdf">离线 PDF</a><br>
-  <a href="GUIDE.md#wifi">连接 Wi-Fi</a> · <a href="GUIDE.md#model">配置模型</a> · <a href="GUIDE.md#wechat">微信使用助理</a> · <a href="GUIDE.md#remote">公网访问</a> · <a href="GUIDE.md#install">安装到桌面</a>
+  <a href="GUIDE.md#wifi">首次设置</a> · <a href="GUIDE.md#channels">通过频道连接</a> · <a href="GUIDE.md#remote">公网访问与桌面安装</a>
 </p>
 
 ![桌面工作台展示洱海骑行任务、可交互的手记和可下载的行前清单](docs/assistant.png)
@@ -83,7 +83,7 @@
 
 ## 开始使用
 
-**预装整机**　跟着[开箱使用手册](GUIDE.md)完成前四步即可在家使用。用微信和助理对话也无需开启公网。
+**预装整机**　跟着[开箱手册](GUIDE.md)完成四步，在家就能用。出门后也可以[通过频道联系助理或远程打开工作台](GUIDE.md#internet)。
 
 **自行安装**
 

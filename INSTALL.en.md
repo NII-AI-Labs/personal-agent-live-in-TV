@@ -2,7 +2,7 @@
 
 [Home](README.en.md) · [中文](INSTALL.md) / **English**
 
-> **Already installed?** Follow the [illustrated setup guide](GUIDE.en.md) to connect Wi-Fi, set up the model, chat in WeChat or install the web app on supported versions.
+> **Already installed?** Follow the [four-step setup guide](GUIDE.en.md). You can then [connect a messaging channel or open the workspace remotely](GUIDE.en.md#internet).
 
 ## Prepare the box
 
